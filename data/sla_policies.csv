@@ -1,0 +1,5 @@
+id,name,priority,response_target_hours,resolution_target_hours
+1,Urgent Incident SLA,urgent,1,4
+2,High Priority SLA,high,2,8
+3,Standard Medium SLA,medium,4,24
+4,Low Priority SLA,low,8,48

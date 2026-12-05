@@ -1,0 +1,16 @@
+id,name,description,is_internal_only,default_priority
+1,Technical Support,"Issues with core AI services, latency, and platform uptime",False,medium
+2,AI/ML Issue,"Model drift, hallucination, latency or inference errors",False,high
+3,Chatbot or RAG Issue,"Vector database retrieval failures, context limits, agent loops",False,high
+4,API or Integration Issue,"REST/gRPC SDK integration problems, authentication tokens",False,medium
+5,Login and Authentication,"SSO, MFA, password reset, or account lockouts",False,high
+6,Account Access,"Permissions, workspace invite, and seat allocation",False,medium
+7,Billing and Subscription,"Invoices, enterprise contract tiering, payment failures",False,low
+8,Bug Report,"Software defects, UI regressions, or broken functionality",False,medium
+9,Feature Request,Proposals for new platform features and LLM integrations,False,low
+10,Performance Issue,"High query latency, slow model responses, or timeout errors",False,high
+11,Data or Upload Issue,Knowledge base document parsing or dataset ingest errors,False,medium
+12,General Inquiry,"Product inquiries, partnership requests, and documentation questions",False,low
+13,Internal IT Support,"Internal workstation, VPN, and laptop provisioning",True,medium
+14,HR Request,"Employee benefits, leave, payroll, and internal paperwork",True,low
+15,Equipment Request,"Hardware monitors, dev machines, and security keys",True,low

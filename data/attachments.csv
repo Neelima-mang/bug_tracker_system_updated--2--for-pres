@@ -1,0 +1,12 @@
+id,ticket_id,message_id,uploaded_by_id,file,original_filename,file_size,content_type,created_at
+1,11,,613,tickets/AIS-2026-00011/20260903103744_screenshot_51.png,screenshot_51.png,206848,image/png,2026-09-03 10:38:29
+2,27,,1192,tickets/AIS-2026-00027/20260930165301_screenshot_66.png,screenshot_66.png,144384,image/png,2026-09-30 16:53:46
+3,32,,347,tickets/AIS-2026-00032/20261012121711_export_82.csv,export_82.csv,1697792,text/csv,2026-10-12 12:17:56
+4,32,,347,tickets/AIS-2026-00032/20261012121711_config_66.yaml,config_66.yaml,11264,application/x-yaml,2026-10-12 12:17:56
+5,32,,347,tickets/AIS-2026-00032/20261012121711_report_36.pdf,report_36.pdf,2916352,application/pdf,2026-10-12 12:17:56
+6,37,,1278,tickets/AIS-2026-00037/20261026223734_error_log_68.txt,error_log_68.txt,197632,text/plain,2026-10-26 22:38:19
+7,37,,1278,tickets/AIS-2026-00037/20261026223734_request_trace_90.json,request_trace_90.json,457728,application/json,2026-10-26 22:38:19
+8,37,,1278,tickets/AIS-2026-00037/20261026223734_export_50.csv,export_50.csv,417792,text/csv,2026-10-26 22:38:19
+9,41,,250,tickets/AIS-2026-00041/20261029170043_request_trace_86.json,request_trace_86.json,238592,application/json,2026-10-29 17:01:28
+10,42,,1141,tickets/AIS-2026-00042/20261030000311_config_91.yaml,config_91.yaml,51200,application/x-yaml,2026-10-30 00:03:56
+11,49,,1192,tickets/AIS-2026-00049/20261102172949_export_4.csv,export_4.csv,1812480,text/csv,2026-11-02 17:30:34

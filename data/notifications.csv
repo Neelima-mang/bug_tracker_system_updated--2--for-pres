@@ -1,0 +1,205 @@
+id,recipient_id,notification_type,title,message,ticket_id,is_read,created_at,read_at
+1,1594,ticket_created,Ticket AIS-2026-00001 created,"Your ticket ""Partnership inquiry from reseller"" has been submitted.",1,False,2026-08-19 19:32:32,
+2,18,ticket_assigned,New ticket assigned: AIS-2026-00001,Partnership inquiry from reseller (low).,1,True,2026-08-19 20:10:32,2026-08-20 05:26:32
+3,1594,ticket_update,New reply on AIS-2026-00001,A support agent replied to your ticket.,1,False,2026-08-19 20:57:04,
+4,1594,ticket_resolved,Ticket AIS-2026-00001 resolved,Your ticket has been marked resolved. Please share feedback.,1,True,2026-08-20 00:38:53,2026-08-20 11:33:53
+5,595,ticket_created,Ticket AIS-2026-00002 created,"Your ticket ""Request plan upgrade to Enterprise tier"" has been submitted.",2,False,2026-08-20 12:45:39,
+6,19,ticket_assigned,New ticket assigned: AIS-2026-00002,Request plan upgrade to Enterprise tier (low).,2,True,2026-08-20 12:58:39,2026-08-21 08:30:39
+7,595,ticket_update,New reply on AIS-2026-00002,A support agent replied to your ticket.,2,True,2026-08-20 14:21:22,2026-08-21 02:04:22
+8,2,sla_breach,SLA breached: AIS-2026-00002,Low ticket exceeded SLA target.,2,True,2026-08-22 12:45:39,2026-08-23 07:27:39
+9,1586,ticket_created,Ticket AIS-2026-00003 created,"Your ticket ""Support for samrat-chat-v2 in LLM Gateway"" has been submitted.",3,False,2026-08-21 14:11:01,
+10,18,ticket_assigned,New ticket assigned: AIS-2026-00003,Support for samrat-chat-v2 in LLM Gateway (low).,3,True,2026-08-21 14:22:01,2026-08-22 14:49:01
+11,1586,ticket_update,New reply on AIS-2026-00003,A support agent replied to your ticket.,3,True,2026-08-21 20:36:25,2026-08-22 19:30:25
+12,1586,ticket_resolved,Ticket AIS-2026-00003 resolved,Your ticket has been marked resolved. Please share feedback.,3,True,2026-08-23 22:39:07,2026-08-25 05:59:07
+13,8,sla_breach,SLA breached: AIS-2026-00003,Low ticket exceeded SLA target.,3,True,2026-08-23 22:39:07,2026-08-24 14:34:07
+14,109,ticket_created,Ticket AIS-2026-00004 created,"Your ticket ""Health insurance dependent addition"" has been submitted.",4,True,2026-08-25 01:00:28,2026-08-25 01:32:28
+15,36,ticket_assigned,New ticket assigned: AIS-2026-00004,Health insurance dependent addition (low).,4,True,2026-08-25 02:16:28,2026-08-25 22:03:28
+16,109,ticket_update,New reply on AIS-2026-00004,A support agent replied to your ticket.,4,False,2026-08-25 02:27:28,
+17,109,ticket_resolved,Ticket AIS-2026-00004 resolved,Your ticket has been marked resolved. Please share feedback.,4,True,2026-08-25 12:15:16,2026-08-26 14:16:16
+18,1220,ticket_created,Ticket AIS-2026-00005 created,"Your ticket ""OCR results garbled for scanned XLSX"" has been submitted.",5,True,2026-08-26 10:13:27,2026-08-27 13:37:27
+19,49,ticket_assigned,New ticket assigned: AIS-2026-00005,OCR results garbled for scanned XLSX (medium).,5,True,2026-08-26 11:36:27,2026-08-26 12:29:27
+20,1220,ticket_update,New reply on AIS-2026-00005,A support agent replied to your ticket.,5,False,2026-08-26 12:07:36,
+21,1220,ticket_resolved,Ticket AIS-2026-00005 resolved,Your ticket has been marked resolved. Please share feedback.,5,True,2026-08-26 16:48:09,2026-08-27 04:51:09
+22,426,ticket_created,Ticket AIS-2026-00006 created,"Your ticket ""Dashboard crashes when exporting DOCX"" has been submitted.",6,True,2026-08-27 11:56:30,2026-08-27 14:18:30
+23,25,ticket_assigned,New ticket assigned: AIS-2026-00006,Dashboard crashes when exporting DOCX (medium).,6,True,2026-08-27 12:39:30,2026-08-28 10:07:30
+24,426,ticket_update,New reply on AIS-2026-00006,A support agent replied to your ticket.,6,True,2026-08-27 13:03:10,2026-08-28 07:58:10
+25,426,ticket_resolved,Ticket AIS-2026-00006 resolved,Your ticket has been marked resolved. Please share feedback.,6,True,2026-08-27 17:40:36,2026-08-28 03:28:36
+26,1322,ticket_created,Ticket AIS-2026-00007 created,"Your ticket ""Console intermittently unreachable from Hyderabad office"" has been submitted.",7,True,2026-08-27 12:22:10,2026-08-27 16:03:10
+27,45,ticket_assigned,New ticket assigned: AIS-2026-00007,Console intermittently unreachable from Hyderabad office (medium).,7,True,2026-08-27 12:53:10,2026-08-27 13:59:10
+28,1322,ticket_update,New reply on AIS-2026-00007,A support agent replied to your ticket.,7,True,2026-08-27 13:03:06,2026-08-27 16:42:06
+29,1322,ticket_resolved,Ticket AIS-2026-00007 resolved,Your ticket has been marked resolved. Please share feedback.,7,True,2026-08-27 22:49:57,2026-08-29 07:02:57
+30,109,ticket_created,Ticket AIS-2026-00008 created,"Your ticket ""Update bank details for payroll"" has been submitted.",8,True,2026-08-28 10:34:28,2026-08-28 15:52:28
+31,42,ticket_assigned,New ticket assigned: AIS-2026-00008,Update bank details for payroll (medium).,8,True,2026-08-28 11:18:28,2026-08-28 21:44:28
+32,109,ticket_update,New reply on AIS-2026-00008,A support agent replied to your ticket.,8,True,2026-08-28 12:15:40,2026-08-29 01:00:40
+33,109,ticket_resolved,Ticket AIS-2026-00008 resolved,Your ticket has been marked resolved. Please share feedback.,8,True,2026-08-29 12:47:13,2026-08-29 23:59:13
+34,8,sla_breach,SLA breached: AIS-2026-00008,Medium ticket exceeded SLA target.,8,True,2026-08-29 12:47:13,2026-08-29 20:23:13
+35,729,ticket_created,Ticket AIS-2026-00009 created,"Your ticket ""Embeddings job fails with dimension mismatch on pgvector"" has been submitted.",9,True,2026-09-02 09:11:39,2026-09-02 22:15:39
+36,44,ticket_assigned,New ticket assigned: AIS-2026-00009,Embeddings job fails with dimension mismatch on pgvector (high).,9,True,2026-09-02 10:05:39,2026-09-02 19:13:39
+37,729,ticket_update,New reply on AIS-2026-00009,A support agent replied to your ticket.,9,True,2026-09-02 10:14:39,2026-09-03 10:33:39
+38,729,ticket_resolved,Ticket AIS-2026-00009 resolved,Your ticket has been marked resolved. Please share feedback.,9,False,2026-09-02 10:26:21,
+39,1294,ticket_created,Ticket AIS-2026-00010 created,"Your ticket ""Workspace invite email not received"" has been submitted.",10,True,2026-09-02 15:39:34,2026-09-04 00:37:34
+40,30,ticket_assigned,New ticket assigned: AIS-2026-00010,Workspace invite email not received (high).,10,True,2026-09-02 17:03:34,2026-09-02 20:08:34
+41,1294,ticket_update,New reply on AIS-2026-00010,A support agent replied to your ticket.,10,True,2026-09-02 17:09:34,2026-09-03 16:10:34
+42,1294,ticket_resolved,Ticket AIS-2026-00010 resolved,Your ticket has been marked resolved. Please share feedback.,10,False,2026-09-02 17:19:34,
+43,613,ticket_created,Ticket AIS-2026-00011 created,"Your ticket ""Dashboard crashes when exporting XLSX"" has been submitted.",11,True,2026-09-03 10:37:44,2026-09-03 23:51:44
+44,19,ticket_assigned,New ticket assigned: AIS-2026-00011,Dashboard crashes when exporting XLSX (high).,11,True,2026-09-03 11:52:44,2026-09-04 20:34:44
+45,613,ticket_update,New reply on AIS-2026-00011,A support agent replied to your ticket.,11,True,2026-09-03 11:54:29,2026-09-04 09:49:29
+46,613,ticket_resolved,Ticket AIS-2026-00011 resolved,Your ticket has been marked resolved. Please share feedback.,11,True,2026-09-03 12:04:29,2026-09-04 17:25:29
+47,583,ticket_created,Ticket AIS-2026-00012 created,"Your ticket ""CSV ingest drops rows silently"" has been submitted.",12,True,2026-09-03 15:49:37,2026-09-04 13:10:37
+48,39,ticket_assigned,New ticket assigned: AIS-2026-00012,CSV ingest drops rows silently (medium).,12,True,2026-09-03 16:35:37,2026-09-04 10:28:37
+49,583,ticket_update,New reply on AIS-2026-00012,A support agent replied to your ticket.,12,True,2026-09-03 17:24:16,2026-09-04 12:41:16
+50,583,ticket_resolved,Ticket AIS-2026-00012 resolved,Your ticket has been marked resolved. Please share feedback.,12,True,2026-09-04 05:53:27,2026-09-04 16:33:27
+51,1192,ticket_created,Ticket AIS-2026-00013 created,"Your ticket ""Context window exceeded error with samrat-rerank-v1"" has been submitted.",13,True,2026-09-09 16:47:10,2026-09-09 22:32:10
+52,26,ticket_assigned,New ticket assigned: AIS-2026-00013,Context window exceeded error with samrat-rerank-v1 (high).,13,True,2026-09-09 17:47:10,2026-09-10 03:46:10
+53,1192,ticket_update,New reply on AIS-2026-00013,A support agent replied to your ticket.,13,True,2026-09-09 17:51:10,2026-09-10 18:01:10
+54,1192,ticket_resolved,Ticket AIS-2026-00013 resolved,Your ticket has been marked resolved. Please share feedback.,13,False,2026-09-09 19:04:04,
+55,1192,ticket_created,Ticket AIS-2026-00014 created,"Your ticket ""Dashboard crashes when exporting XLSX"" has been submitted.",14,False,2026-09-10 12:50:58,
+56,19,ticket_assigned,New ticket assigned: AIS-2026-00014,Dashboard crashes when exporting XLSX (medium).,14,True,2026-09-10 13:04:58,2026-09-11 02:50:58
+57,1192,ticket_update,New reply on AIS-2026-00014,A support agent replied to your ticket.,14,True,2026-09-10 18:02:04,2026-09-10 19:57:04
+58,1192,ticket_resolved,Ticket AIS-2026-00014 resolved,Your ticket has been marked resolved. Please share feedback.,14,True,2026-09-10 18:44:58,2026-09-11 17:23:58
+59,2,sla_breach,SLA breached: AIS-2026-00014,Medium ticket exceeded SLA target.,14,True,2026-09-10 18:44:58,2026-09-12 00:06:58
+60,561,ticket_created,Ticket AIS-2026-00015 created,"Your ticket ""Payload validation rejects valid JSON"" has been submitted.",15,True,2026-09-10 22:22:43,2026-09-11 23:27:43
+61,45,ticket_assigned,New ticket assigned: AIS-2026-00015,Payload validation rejects valid JSON (high).,15,True,2026-09-10 22:39:43,2026-09-12 01:22:43
+62,561,ticket_update,New reply on AIS-2026-00015,A support agent replied to your ticket.,15,True,2026-09-10 22:59:44,2026-09-11 09:31:44
+63,561,ticket_resolved,Ticket AIS-2026-00015 resolved,Your ticket has been marked resolved. Please share feedback.,15,True,2026-09-10 23:31:16,2026-09-11 18:39:16
+64,1752,ticket_created,Ticket AIS-2026-00016 created,"Your ticket ""Agent enters infinite tool-call loop"" has been submitted.",16,False,2026-09-16 17:25:37,
+65,26,ticket_assigned,New ticket assigned: AIS-2026-00016,Agent enters infinite tool-call loop (high).,16,True,2026-09-16 17:38:37,2026-09-17 17:43:37
+66,1752,ticket_update,New reply on AIS-2026-00016,A support agent replied to your ticket.,16,True,2026-09-16 18:07:37,2026-09-17 23:29:37
+67,1752,ticket_resolved,Ticket AIS-2026-00016 resolved,Your ticket has been marked resolved. Please share feedback.,16,True,2026-09-16 19:04:25,2026-09-16 19:12:25
+68,669,ticket_created,Ticket AIS-2026-00017 created,"Your ticket ""Region failover not triggering for prod-rag"" has been submitted.",17,True,2026-09-18 08:53:53,2026-09-19 03:23:53
+69,39,ticket_assigned,New ticket assigned: AIS-2026-00017,Region failover not triggering for prod-rag (medium).,17,True,2026-09-18 09:29:53,2026-09-18 12:39:53
+70,669,ticket_update,New reply on AIS-2026-00017,A support agent replied to your ticket.,17,True,2026-09-18 10:44:58,2026-09-19 07:18:58
+71,669,ticket_resolved,Ticket AIS-2026-00017 resolved,Your ticket has been marked resolved. Please share feedback.,17,True,2026-09-19 03:20:34,2026-09-19 07:13:34
+72,1187,ticket_created,Ticket AIS-2026-00018 created,"Your ticket ""Feature request: role-based dashboards"" has been submitted.",18,True,2026-09-20 09:35:57,2026-09-20 20:00:57
+73,17,ticket_assigned,New ticket assigned: AIS-2026-00018,Feature request: role-based dashboards (low).,18,True,2026-09-20 09:39:57,2026-09-20 15:54:57
+74,1187,ticket_update,New reply on AIS-2026-00018,A support agent replied to your ticket.,18,True,2026-09-20 19:54:58,2026-09-21 00:43:58
+75,1187,ticket_resolved,Ticket AIS-2026-00018 resolved,Your ticket has been marked resolved. Please share feedback.,18,True,2026-09-20 20:04:58,2026-09-21 00:30:58
+76,10,sla_breach,SLA breached: AIS-2026-00018,Low ticket exceeded SLA target.,18,True,2026-09-20 20:04:58,2026-09-21 16:20:58
+77,446,ticket_created,Ticket AIS-2026-00019 created,"Your ticket ""Support for samrat-rerank-v1 in LLM Gateway"" has been submitted.",19,True,2026-09-20 19:15:11,2026-09-20 20:30:11
+78,29,ticket_assigned,New ticket assigned: AIS-2026-00019,Support for samrat-rerank-v1 in LLM Gateway (low).,19,True,2026-09-20 20:39:11,2026-09-21 04:14:11
+79,446,ticket_update,New reply on AIS-2026-00019,A support agent replied to your ticket.,19,True,2026-09-20 21:07:11,2026-09-21 17:15:11
+80,446,ticket_resolved,Ticket AIS-2026-00019 resolved,Your ticket has been marked resolved. Please share feedback.,19,True,2026-09-20 22:48:44,2026-09-21 14:01:44
+81,1635,ticket_created,Ticket AIS-2026-00020 created,"Your ticket ""UI regression: sidebar overlaps content on small screens"" has been submitted.",20,True,2026-09-21 00:21:41,2026-09-21 14:05:41
+82,12,ticket_assigned,New ticket assigned: AIS-2026-00020,UI regression: sidebar overlaps content on small screens (high).,20,False,2026-09-21 01:23:41,
+83,1635,ticket_update,New reply on AIS-2026-00020,A support agent replied to your ticket.,20,True,2026-09-21 01:35:41,2026-09-22 04:54:41
+84,1635,ticket_resolved,Ticket AIS-2026-00020 resolved,Your ticket has been marked resolved. Please share feedback.,20,True,2026-09-21 02:25:19,2026-09-22 09:19:19
+85,228,ticket_created,Ticket AIS-2026-00021 created,"Your ticket ""VPN certificate renewal for Research Cluster Access"" has been submitted.",21,True,2026-09-21 16:07:44,2026-09-22 20:58:44
+86,3,ticket_assigned,New ticket assigned: AIS-2026-00021,VPN certificate renewal for Research Cluster Access (low).,21,False,2026-09-21 16:56:44,
+87,228,ticket_update,New reply on AIS-2026-00021,A support agent replied to your ticket.,21,True,2026-09-21 18:54:00,2026-09-22 00:25:00
+88,9,sla_breach,SLA breached: AIS-2026-00021,Low ticket exceeded SLA target.,21,True,2026-09-23 16:07:44,2026-09-25 00:58:44
+89,760,ticket_created,Ticket AIS-2026-00022 created,"Your ticket ""API returns 502 on /v1/completions since SDK 2.0.1"" has been submitted.",22,True,2026-09-22 08:57:07,2026-09-22 15:47:07
+90,25,ticket_assigned,New ticket assigned: AIS-2026-00022,API returns 502 on /v1/completions since SDK 2.0.1 (medium).,22,True,2026-09-22 09:19:07,2026-09-22 23:01:07
+91,760,ticket_update,New reply on AIS-2026-00022,A support agent replied to your ticket.,22,False,2026-09-22 14:26:26,
+92,11,sla_breach,SLA breached: AIS-2026-00022,Medium ticket exceeded SLA target.,22,False,2026-09-23 08:57:07,
+93,1192,ticket_created,Ticket AIS-2026-00023 created,"Your ticket ""SSO login loop with Azure AD"" has been submitted.",23,True,2026-09-22 13:25:01,2026-09-23 15:30:01
+94,15,ticket_assigned,New ticket assigned: AIS-2026-00023,SSO login loop with Azure AD (high).,23,True,2026-09-22 14:55:01,2026-09-23 01:22:01
+95,1192,ticket_update,New reply on AIS-2026-00023,A support agent replied to your ticket.,23,True,2026-09-22 15:24:32,2026-09-23 22:08:32
+96,10,sla_breach,SLA breached: AIS-2026-00023,High ticket exceeded SLA target.,23,False,2026-09-22 21:25:01,
+97,455,ticket_created,Ticket AIS-2026-00024 created,"Your ticket ""SSO login loop with Azure AD"" has been submitted.",24,True,2026-09-24 14:52:22,2026-09-24 23:26:22
+98,16,ticket_assigned,New ticket assigned: AIS-2026-00024,SSO login loop with Azure AD (high).,24,True,2026-09-24 15:44:22,2026-09-24 17:34:22
+99,455,ticket_update,New reply on AIS-2026-00024,A support agent replied to your ticket.,24,True,2026-09-24 16:02:22,2026-09-25 09:52:22
+100,455,ticket_resolved,Ticket AIS-2026-00024 resolved,Your ticket has been marked resolved. Please share feedback.,24,False,2026-09-24 18:21:11,
+101,675,ticket_created,Ticket AIS-2026-00025 created,"Your ticket ""Invoice INV-04770 shows incorrect amount"" has been submitted.",25,True,2026-09-25 06:50:56,2026-09-26 04:56:56
+102,31,ticket_assigned,New ticket assigned: AIS-2026-00025,Invoice INV-04770 shows incorrect amount (medium).,25,True,2026-09-25 07:40:56,2026-09-25 19:44:56
+103,675,ticket_update,New reply on AIS-2026-00025,A support agent replied to your ticket.,25,True,2026-09-25 07:58:56,2026-09-26 12:35:56
+104,675,ticket_resolved,Ticket AIS-2026-00025 resolved,Your ticket has been marked resolved. Please share feedback.,25,True,2026-09-25 08:26:59,2026-09-25 21:31:59
+105,1194,ticket_created,Ticket AIS-2026-00026 created,"Your ticket ""Query latency above 5s on prod-rag"" has been submitted.",26,True,2026-09-28 09:25:17,2026-09-29 18:26:17
+106,7,ticket_assigned,New ticket assigned: AIS-2026-00026,Query latency above 5s on prod-rag (high).,26,True,2026-09-28 10:48:17,2026-09-29 15:27:17
+107,1194,ticket_update,New reply on AIS-2026-00026,A support agent replied to your ticket.,26,False,2026-09-28 10:53:17,
+108,1194,ticket_resolved,Ticket AIS-2026-00026 resolved,Your ticket has been marked resolved. Please share feedback.,26,False,2026-09-29 17:41:46,
+109,8,sla_breach,SLA breached: AIS-2026-00026,High ticket exceeded SLA target.,26,True,2026-09-29 17:41:46,2026-09-30 18:42:46
+110,1192,ticket_created,Ticket AIS-2026-00027 created,"Your ticket ""Need 500 additional seats on workspace analytics-eu"" has been submitted.",27,True,2026-09-30 16:53:01,2026-10-01 06:13:01
+111,21,ticket_assigned,New ticket assigned: AIS-2026-00027,Need 500 additional seats on workspace analytics-eu (medium).,27,True,2026-09-30 17:00:01,2026-09-30 20:44:01
+112,1192,ticket_update,New reply on AIS-2026-00027,A support agent replied to your ticket.,27,True,2026-09-30 18:19:07,2026-09-30 19:24:07
+113,1192,ticket_resolved,Ticket AIS-2026-00027 resolved,Your ticket has been marked resolved. Please share feedback.,27,True,2026-10-01 03:34:08,2026-10-02 09:09:08
+114,1192,ticket_created,Ticket AIS-2026-00028 created,"Your ticket ""Timeouts calling samrat-rerank-v1 through gateway"" has been submitted.",28,False,2026-09-30 18:54:13,
+115,40,ticket_assigned,New ticket assigned: AIS-2026-00028,Timeouts calling samrat-rerank-v1 through gateway (high).,28,True,2026-09-30 19:37:13,2026-10-01 18:13:13
+116,1192,ticket_update,New reply on AIS-2026-00028,A support agent replied to your ticket.,28,True,2026-09-30 19:56:13,2026-10-01 07:07:13
+117,1192,ticket_resolved,Ticket AIS-2026-00028 resolved,Your ticket has been marked resolved. Please share feedback.,28,True,2026-09-30 20:06:13,2026-10-01 21:32:13
+118,667,ticket_created,Ticket AIS-2026-00029 created,"Your ticket ""Context window exceeded error with samrat-embed-v3"" has been submitted.",29,True,2026-10-04 10:32:15,2026-10-04 19:46:15
+119,26,ticket_assigned,New ticket assigned: AIS-2026-00029,Context window exceeded error with samrat-embed-v3 (high).,29,True,2026-10-04 11:00:15,2026-10-05 18:39:15
+120,667,ticket_update,New reply on AIS-2026-00029,A support agent replied to your ticket.,29,True,2026-10-04 12:49:51,2026-10-05 07:51:51
+121,667,ticket_resolved,Ticket AIS-2026-00029 resolved,Your ticket has been marked resolved. Please share feedback.,29,True,2026-10-04 13:13:01,2026-10-05 02:29:01
+122,8,sla_breach,SLA breached: AIS-2026-00029,High ticket exceeded SLA target.,29,True,2026-10-04 13:13:01,2026-10-05 14:59:01
+123,1132,ticket_created,Ticket AIS-2026-00030 created,"Your ticket ""Elevated latency on workspace finops-ws"" has been submitted.",30,True,2026-10-05 15:00:33,2026-10-05 23:05:33
+124,15,ticket_assigned,New ticket assigned: AIS-2026-00030,Elevated latency on workspace finops-ws (medium).,30,True,2026-10-05 16:24:33,2026-10-06 21:39:33
+125,1132,ticket_update,New reply on AIS-2026-00030,A support agent replied to your ticket.,30,True,2026-10-05 17:27:59,2026-10-06 12:25:59
+126,1132,ticket_resolved,Ticket AIS-2026-00030 resolved,Your ticket has been marked resolved. Please share feedback.,30,False,2026-10-06 03:32:12,
+127,711,ticket_created,Ticket AIS-2026-00031 created,"Your ticket ""Webhook deliveries failing with signature mismatch"" has been submitted.",31,True,2026-10-09 19:00:59,2026-10-10 14:55:59
+128,12,ticket_assigned,New ticket assigned: AIS-2026-00031,Webhook deliveries failing with signature mismatch (high).,31,True,2026-10-09 20:10:59,2026-10-10 21:03:59
+129,711,ticket_update,New reply on AIS-2026-00031,A support agent replied to your ticket.,31,False,2026-10-09 20:33:59,
+130,711,ticket_resolved,Ticket AIS-2026-00031 resolved,Your ticket has been marked resolved. Please share feedback.,31,False,2026-10-09 20:43:59,
+131,347,ticket_created,Ticket AIS-2026-00032 created,"Your ticket ""Workstation upgrade for model training"" has been submitted.",32,True,2026-10-12 12:17:11,2026-10-13 15:08:11
+132,47,ticket_assigned,New ticket assigned: AIS-2026-00032,Workstation upgrade for model training (low).,32,True,2026-10-12 12:54:11,2026-10-12 13:33:11
+133,347,ticket_update,New reply on AIS-2026-00032,A support agent replied to your ticket.,32,False,2026-10-12 16:36:18,
+134,347,ticket_resolved,Ticket AIS-2026-00032 resolved,Your ticket has been marked resolved. Please share feedback.,32,True,2026-10-13 19:14:07,2026-10-14 18:59:07
+135,1396,ticket_created,Ticket AIS-2026-00033 created,"Your ticket ""API returns 429 on /v1/completions since SDK 2.3.0"" has been submitted.",33,True,2026-10-15 06:47:26,2026-10-15 11:47:26
+136,25,ticket_assigned,New ticket assigned: AIS-2026-00033,API returns 429 on /v1/completions since SDK 2.3.0 (medium).,33,True,2026-10-15 07:19:26,2026-10-16 08:24:26
+137,1396,ticket_update,New reply on AIS-2026-00033,A support agent replied to your ticket.,33,False,2026-10-15 08:51:23,
+138,1396,ticket_resolved,Ticket AIS-2026-00033 resolved,Your ticket has been marked resolved. Please share feedback.,33,False,2026-10-15 15:50:17,
+139,904,ticket_created,Ticket AIS-2026-00034 created,"Your ticket ""Embeddings job fails with dimension mismatch on pgvector"" has been submitted.",34,True,2026-10-18 13:34:34,2026-10-19 04:56:34
+140,26,ticket_assigned,New ticket assigned: AIS-2026-00034,Embeddings job fails with dimension mismatch on pgvector (high).,34,True,2026-10-18 14:33:34,2026-10-18 18:42:34
+141,904,ticket_update,New reply on AIS-2026-00034,A support agent replied to your ticket.,34,True,2026-10-18 14:42:34,2026-10-19 20:40:34
+142,904,ticket_resolved,Ticket AIS-2026-00034 resolved,Your ticket has been marked resolved. Please share feedback.,34,True,2026-10-18 15:24:35,2026-10-18 23:06:35
+143,544,ticket_created,Ticket AIS-2026-00035 created,"Your ticket ""Auth token expires earlier than documented"" has been submitted.",35,True,2026-10-19 23:11:08,2026-10-21 06:28:08
+144,25,ticket_assigned,New ticket assigned: AIS-2026-00035,Auth token expires earlier than documented (high).,35,True,2026-10-19 23:43:08,2026-10-20 22:21:08
+145,544,ticket_update,New reply on AIS-2026-00035,A support agent replied to your ticket.,35,False,2026-10-19 23:44:08,
+146,544,ticket_resolved,Ticket AIS-2026-00035 resolved,Your ticket has been marked resolved. Please share feedback.,35,True,2026-10-20 01:10:10,2026-10-20 20:51:10
+147,640,ticket_created,Ticket AIS-2026-00036 created,"Your ticket ""Context window exceeded error with samrat-embed-v3"" has been submitted.",36,True,2026-10-26 14:47:08,2026-10-27 07:49:08
+148,27,ticket_assigned,New ticket assigned: AIS-2026-00036,Context window exceeded error with samrat-embed-v3 (urgent).,36,False,2026-10-26 15:52:08,
+149,640,ticket_update,New reply on AIS-2026-00036,A support agent replied to your ticket.,36,True,2026-10-26 16:19:08,2026-10-27 22:42:08
+150,640,ticket_resolved,Ticket AIS-2026-00036 resolved,Your ticket has been marked resolved. Please share feedback.,36,True,2026-10-26 16:29:08,2026-10-28 00:45:08
+151,10,sla_breach,SLA breached: AIS-2026-00036,Urgent ticket exceeded SLA target.,36,True,2026-10-26 16:29:08,2026-10-27 20:15:08
+152,1278,ticket_created,Ticket AIS-2026-00037 created,"Your ticket ""Elevated latency on workspace analytics-eu"" has been submitted.",37,True,2026-10-26 22:37:34,2026-10-27 13:04:34
+153,49,ticket_assigned,New ticket assigned: AIS-2026-00037,Elevated latency on workspace analytics-eu (low).,37,True,2026-10-26 23:17:34,2026-10-27 20:32:34
+154,1278,ticket_update,New reply on AIS-2026-00037,A support agent replied to your ticket.,37,False,2026-10-27 03:50:12,
+155,1278,ticket_resolved,Ticket AIS-2026-00037 resolved,Your ticket has been marked resolved. Please share feedback.,37,True,2026-10-27 19:14:29,2026-10-28 19:05:29
+156,1410,ticket_created,Ticket AIS-2026-00038 created,"Your ticket ""CSV ingest drops rows silently"" has been submitted.",38,False,2026-10-28 14:43:59,
+157,39,ticket_assigned,New ticket assigned: AIS-2026-00038,CSV ingest drops rows silently (low).,38,True,2026-10-28 16:13:59,2026-10-29 03:38:59
+158,1410,ticket_update,New reply on AIS-2026-00038,A support agent replied to your ticket.,38,True,2026-10-28 16:48:29,2026-10-29 16:10:29
+159,1410,ticket_resolved,Ticket AIS-2026-00038 resolved,Your ticket has been marked resolved. Please share feedback.,38,True,2026-10-28 21:59:19,2026-10-29 22:50:19
+160,971,ticket_created,Ticket AIS-2026-00039 created,"Your ticket ""Timeouts calling samrat-chat-v2 through gateway"" has been submitted.",39,True,2026-10-28 15:03:02,2026-10-28 23:48:02
+161,26,ticket_assigned,New ticket assigned: AIS-2026-00039,Timeouts calling samrat-chat-v2 through gateway (urgent).,39,True,2026-10-28 16:13:02,2026-10-29 03:15:02
+162,971,ticket_update,New reply on AIS-2026-00039,A support agent replied to your ticket.,39,True,2026-10-28 16:30:02,2026-10-29 04:24:02
+163,971,ticket_resolved,Ticket AIS-2026-00039 resolved,Your ticket has been marked resolved. Please share feedback.,39,False,2026-10-28 17:44:57,
+164,2,sla_breach,SLA breached: AIS-2026-00039,Urgent ticket exceeded SLA target.,39,True,2026-10-28 17:44:57,2026-10-28 18:12:57
+165,247,ticket_created,Ticket AIS-2026-00040 created,"Your ticket ""Reimbursement claim pending for Bengaluru travel"" has been submitted.",40,True,2026-10-29 14:10:29,2026-10-30 14:23:29
+166,32,ticket_assigned,New ticket assigned: AIS-2026-00040,Reimbursement claim pending for Bengaluru travel (low).,40,True,2026-10-29 15:01:29,2026-10-30 13:27:29
+167,247,ticket_update,New reply on AIS-2026-00040,A support agent replied to your ticket.,40,False,2026-10-29 19:17:18,
+168,8,sla_breach,SLA breached: AIS-2026-00040,Low ticket exceeded SLA target.,40,False,2026-10-31 14:10:29,
+169,250,ticket_created,Ticket AIS-2026-00041 created,"Your ticket ""Laptop will not boot after update"" has been submitted.",41,True,2026-10-29 17:00:43,2026-10-30 18:27:43
+170,23,ticket_assigned,New ticket assigned: AIS-2026-00041,Laptop will not boot after update (high).,41,True,2026-10-29 17:22:43,2026-10-30 16:54:43
+171,250,ticket_update,New reply on AIS-2026-00041,A support agent replied to your ticket.,41,False,2026-10-29 17:41:07,
+172,250,ticket_resolved,Ticket AIS-2026-00041 resolved,Your ticket has been marked resolved. Please share feedback.,41,False,2026-10-30 05:52:31,
+173,9,sla_breach,SLA breached: AIS-2026-00041,High ticket exceeded SLA target.,41,True,2026-10-30 05:52:31,2026-10-30 10:55:31
+174,1141,ticket_created,Ticket AIS-2026-00042 created,"Your ticket ""Inference returns CUDA out-of-memory on H100 node"" has been submitted.",42,False,2026-10-30 00:03:11,
+175,40,ticket_assigned,New ticket assigned: AIS-2026-00042,Inference returns CUDA out-of-memory on H100 node (high).,42,True,2026-10-30 01:27:11,2026-10-30 09:10:11
+176,1141,ticket_update,New reply on AIS-2026-00042,A support agent replied to your ticket.,42,True,2026-10-30 01:32:11,2026-10-30 18:06:11
+177,2,sla_breach,SLA breached: AIS-2026-00042,High ticket exceeded SLA target.,42,True,2026-10-30 08:03:11,2026-10-31 02:25:11
+178,361,ticket_created,Ticket AIS-2026-00043 created,"Your ticket ""Console intermittently unreachable from Mumbai office"" has been submitted.",43,True,2026-10-30 10:50:22,2026-10-30 22:12:22
+179,45,ticket_assigned,New ticket assigned: AIS-2026-00043,Console intermittently unreachable from Mumbai office (high).,43,True,2026-10-30 11:32:22,2026-10-31 18:05:22
+180,361,ticket_update,New reply on AIS-2026-00043,A support agent replied to your ticket.,43,False,2026-10-30 11:33:22,
+181,361,ticket_resolved,Ticket AIS-2026-00043 resolved,Your ticket has been marked resolved. Please share feedback.,43,False,2026-10-30 12:57:44,
+182,776,ticket_created,Ticket AIS-2026-00044 created,"Your ticket ""Usage numbers mismatch between console and invoice"" has been submitted.",44,True,2026-10-30 19:45:40,2026-10-31 20:42:40
+183,45,ticket_assigned,New ticket assigned: AIS-2026-00044,Usage numbers mismatch between console and invoice (medium).,44,True,2026-10-30 20:37:40,2026-10-31 03:14:40
+184,776,ticket_update,New reply on AIS-2026-00044,A support agent replied to your ticket.,44,True,2026-10-30 20:47:27,2026-11-01 04:36:27
+185,776,ticket_resolved,Ticket AIS-2026-00044 resolved,Your ticket has been marked resolved. Please share feedback.,44,True,2026-10-31 06:01:08,2026-10-31 10:14:08
+186,1778,ticket_created,Ticket AIS-2026-00045 created,"Your ticket ""Account locked after password reset"" has been submitted.",45,True,2026-10-31 11:41:09,2026-10-31 14:52:09
+187,15,ticket_assigned,New ticket assigned: AIS-2026-00045,Account locked after password reset (medium).,45,True,2026-10-31 12:30:09,2026-11-01 17:35:09
+188,1778,ticket_update,New reply on AIS-2026-00045,A support agent replied to your ticket.,45,False,2026-10-31 12:51:09,
+189,10,sla_breach,SLA breached: AIS-2026-00045,Medium ticket exceeded SLA target.,45,False,2026-11-01 11:41:09,
+190,1336,ticket_created,Ticket AIS-2026-00046 created,"Your ticket ""Question about data residency options"" has been submitted.",46,True,2026-11-01 11:16:30,2026-11-02 08:01:30
+191,31,ticket_assigned,New ticket assigned: AIS-2026-00046,Question about data residency options (medium).,46,True,2026-11-01 12:14:30,2026-11-02 05:29:30
+192,1336,ticket_update,New reply on AIS-2026-00046,A support agent replied to your ticket.,46,True,2026-11-01 12:16:30,2026-11-02 19:09:30
+193,1336,ticket_resolved,Ticket AIS-2026-00046 resolved,Your ticket has been marked resolved. Please share feedback.,46,False,2026-11-01 14:47:13,
+194,184,ticket_created,Ticket AIS-2026-00047 created,"Your ticket ""Request for HP EliteBook"" has been submitted.",47,True,2026-11-02 14:58:13,2026-11-02 19:25:13
+195,47,ticket_assigned,New ticket assigned: AIS-2026-00047,Request for HP EliteBook (low).,47,True,2026-11-02 15:54:13,2026-11-04 00:22:13
+196,184,ticket_update,New reply on AIS-2026-00047,A support agent replied to your ticket.,47,True,2026-11-02 17:27:51,2026-11-03 09:16:51
+197,1192,ticket_created,Ticket AIS-2026-00048 created,"Your ticket ""Batch embedding job takes 45 hours instead of minutes"" has been submitted.",48,True,2026-11-02 16:18:39,2026-11-03 19:16:39
+198,8,sla_breach,SLA breached: AIS-2026-00048,Urgent ticket exceeded SLA target.,48,True,2026-11-02 20:18:39,2026-11-03 15:19:39
+199,1192,ticket_created,Ticket AIS-2026-00049 created,"Your ticket ""Throughput dropped after enabling guardrails"" has been submitted.",49,False,2026-11-02 17:29:49,
+200,11,sla_breach,SLA breached: AIS-2026-00049,High ticket exceeded SLA target.,49,True,2026-11-03 01:29:49,2026-11-04 03:16:49
+201,855,ticket_created,Ticket AIS-2026-00050 created,"Your ticket ""Fine-tuning job stuck at 25% for workspace support-agent"" has been submitted.",50,True,2026-11-03 10:38:42,2026-11-04 03:46:42
+202,12,ticket_assigned,New ticket assigned: AIS-2026-00050,Fine-tuning job stuck at 25% for workspace support-agent (medium).,50,True,2026-11-03 11:27:42,2026-11-04 01:53:42
+203,855,ticket_update,New reply on AIS-2026-00050,A support agent replied to your ticket.,50,False,2026-11-03 11:56:42,
+204,8,sla_breach,SLA breached: AIS-2026-00050,Medium ticket exceeded SLA target.,50,False,2026-11-04 10:38:42,

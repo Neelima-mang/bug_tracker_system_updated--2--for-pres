@@ -1,0 +1,74 @@
+id,username,email,first_name,last_name,role,department,job_title,phone_number,is_staff,is_superuser,is_active,date_joined
+2,priya_manager,manager@aisamrat.com,Priya,Sharma,manager,Support Operations,Support Manager,+91-9992112105,True,False,True,2023-12-18 09:00:00
+3,arjun_agent,agent@aisamrat.com,Arjun,Verma,agent,AI Technical Support,Support Agent,+91-9712396180,True,False,True,2023-12-02 09:00:00
+7,sarah_chen,sarah.chen@aisamrat.com,Sarah,Chen,agent,Operations SRE,Support Agent,+91-9172943918,True,False,True,2023-12-07 09:00:00
+8,noah_smith376,noah.smith376@aisamrat.com,Noah,Smith,manager,Support Operations,Support Manager,+91-9506464972,True,False,True,2024-01-07 04:58:24
+9,isha_garcia811,isha.garcia811@aisamrat.com,Isha,Garcia,manager,Support Operations,Support Manager,+91-9453443381,True,False,True,2024-02-17 10:17:02
+10,nikhil_menon312,nikhil.menon312@aisamrat.com,Nikhil,Menon,manager,Support Operations,Support Manager,+91-9118969674,True,False,True,2024-01-11 02:48:57
+11,mei_kim337,mei.kim337@aisamrat.com,Mei,Kim,manager,Support Operations,Support Manager,+91-9922205930,True,False,True,2024-04-08 02:09:04
+12,manoj_silva389,manoj.silva389@aisamrat.com,Manoj,Silva,agent,Operations SRE,Support Agent,+91-9082505000,True,False,True,2024-10-24 12:40:37
+15,vikram_verma443,vikram.verma443@aisamrat.com,Vikram,Verma,agent,Operations SRE,Support Agent,+91-9070586758,True,False,True,2024-07-03 17:31:14
+16,manoj_kim746,manoj.kim746@aisamrat.com,Manoj,Kim,agent,Integration Support,Support Agent,+91-9611033501,True,False,True,2025-04-20 17:24:24
+17,david_rossi897,david.rossi897@aisamrat.com,David,Rossi,agent,Billing Support,Support Agent,+91-9932272057,True,False,True,2024-07-29 18:56:34
+18,layla_wright700,layla.wright700@aisamrat.com,Layla,Wright,agent,AI Technical Support,Support Agent,+91-9070811677,True,False,True,2024-02-04 07:01:01
+19,lakshmi_smith969,lakshmi.smith969@aisamrat.com,Lakshmi,Smith,agent,Identity Support,Support Agent,+91-9725662815,True,False,True,2024-03-02 07:56:09
+21,kavya_khan956,kavya.khan956@aisamrat.com,Kavya,Khan,agent,Billing Support,Support Agent,+91-9955170901,True,False,True,2024-11-11 18:55:14
+23,daniel_smith706,daniel.smith706@aisamrat.com,Daniel,Smith,agent,Integration Support,Support Agent,+91-9061732994,True,False,True,2024-11-24 15:13:33
+25,ananya_kulkarni115,ananya.kulkarni115@aisamrat.com,Ananya,Kulkarni,agent,Billing Support,Support Agent,+91-9262366191,True,False,True,2024-08-04 21:29:03
+26,yuki_dubois181,yuki.dubois181@aisamrat.com,Yuki,Dubois,agent,AI Technical Support,Support Agent,+91-9679727695,True,False,True,2023-12-11 23:40:21
+27,mei_menon672,mei.menon672@aisamrat.com,Mei,Menon,agent,Billing Support,Support Agent,+91-9863576893,True,False,True,2024-01-04 12:45:31
+29,divya_sharma960,divya.sharma960@aisamrat.com,Divya,Sharma,agent,Operations SRE,Support Agent,+91-9371025394,True,False,True,2024-07-11 19:31:54
+30,manoj_joshi654,manoj.joshi654@aisamrat.com,Manoj,Joshi,agent,AI Technical Support,Support Agent,+91-9554430350,True,False,True,2024-05-20 04:31:08
+31,vikram_kim124,vikram.kim124@aisamrat.com,Vikram,Kim,agent,Operations SRE,Support Agent,+91-9130377916,True,False,True,2024-08-23 00:37:48
+32,sarah_rossi682,sarah.rossi682@aisamrat.com,Sarah,Rossi,agent,Operations SRE,Support Agent,+91-9720786391,True,False,True,2025-05-09 14:38:16
+36,divya_khan900,divya.khan900@aisamrat.com,Divya,Khan,agent,Identity Support,Support Agent,+91-9715825759,True,False,True,2024-11-05 14:33:48
+39,vikram_chen766,vikram.chen766@aisamrat.com,Vikram,Chen,agent,AI Technical Support,Support Agent,+91-9743147626,True,False,True,2023-12-28 15:43:44
+40,wei_garcia125,wei.garcia125@aisamrat.com,Wei,Garcia,agent,AI Technical Support,Support Agent,+91-9856920435,True,False,True,2025-03-30 04:50:08
+42,rahul_singh7,rahul.singh7@aisamrat.com,Rahul,Singh,agent,Operations SRE,Support Agent,+91-9232762337,True,False,True,2024-09-03 07:01:04
+44,liam_silva681,liam.silva681@aisamrat.com,Liam,Silva,agent,Operations SRE,Support Agent,+91-9147079400,True,False,True,2024-11-13 12:58:15
+45,kavya_dubois529,kavya.dubois529@aisamrat.com,Kavya,Dubois,agent,Billing Support,Support Agent,+91-9112757529,True,False,True,2024-05-25 03:34:56
+47,sanjay_nair114,sanjay.nair114@aisamrat.com,Sanjay,Nair,agent,AI Technical Support,Support Agent,+91-9656467095,True,False,True,2024-11-13 05:53:13
+49,arjun_nair296,arjun.nair296@aisamrat.com,Arjun,Nair,agent,Billing Support,Support Agent,+91-9103397885,True,False,True,2024-01-18 00:18:26
+109,isha_chen85,isha.chen85@aisamrat.com,Isha,Chen,employee,Engineering,Backend Engineer,+91-9228715504,False,False,True,2026-08-05 06:49:47
+184,isha_muller532,isha.muller532@aisamrat.com,Isha,Muller,employee,Marketing,Content Strategist,+91-9962192628,False,False,True,2025-08-24 18:42:34
+228,layla_garcia510,layla.garcia510@aisamrat.com,Layla,Garcia,employee,Data Science & Research,Research Scientist,+91-9914053682,False,False,True,2026-06-06 03:00:10
+247,yuki_patel881,yuki.patel881@aisamrat.com,Yuki,Patel,employee,Sales,Sales Engineer,+91-9470302431,False,False,True,2024-10-13 10:21:02
+250,kavya_singh251,kavya.singh251@aisamrat.com,Kavya,Singh,employee,Data Science & Research,ML Engineer,+91-9433250623,False,False,True,2024-04-01 16:43:16
+347,meera_gupta114,meera.gupta114@aisamrat.com,Meera,Gupta,employee,Data Science & Research,Research Scientist,+91-9028231694,False,False,True,2026-01-13 13:23:21
+361,liam_silva781,liam.silva973@cobaltmedia.com,Liam,Silva,customer,Cobalt Media,Analyst,+91-9566996080,False,False,True,2025-11-10 10:56:33
+426,vivaan_patel471,vivaan.patel122@atlasinsurance.com,Vivaan,Patel,customer,Atlas Insurance,CTO,+91-9319044084,False,False,True,2024-07-24 07:36:32
+446,omar_joshi869,omar.joshi802@lumenlogistics.com,Omar,Joshi,customer,Lumen Logistics,Analyst,+91-9498448667,False,False,True,2023-12-26 07:02:12
+455,hiroshi_menon608,hiroshi.menon446@polaristravel.com,Hiroshi,Menon,customer,Polaris Travel,Product Owner,+91-9774596488,False,False,True,2025-12-25 20:51:19
+544,sneha_singh375,sneha.singh742@acmeglobalcorp.com,Sneha,Singh,customer,Acme Global Corp,Data Scientist,+91-9300139972,False,False,True,2026-04-12 22:43:48
+561,meera_gupta503,meera.gupta957@zenithanalytics.com,Meera,Gupta,customer,Zenith Analytics,Data Scientist,+91-9559698401,False,False,False,2024-04-08 21:47:11
+583,suresh_brown848,suresh.brown189@polaristravel.com,Suresh,Brown,customer,Polaris Travel,Engineer,+91-9373460905,False,False,True,2026-03-14 18:44:59
+595,noah_kulkarni565,noah.kulkarni264@acmeglobalcorp.com,Noah,Kulkarni,customer,Acme Global Corp,Product Owner,+91-9331278192,False,False,True,2025-02-24 20:20:19
+613,sophia_khan115,sophia.khan247@skylinerealty.com,Sophia,Khan,customer,Skyline Realty,Analyst,+91-9316940730,False,False,True,2026-09-26 03:50:15
+640,samantha_khan468,samantha.khan418@lumenlogistics.com,Samantha,Khan,customer,Lumen Logistics,Data Scientist,+91-9757271225,False,False,True,2025-06-16 18:58:59
+667,chloe_kim714,chloe.kim927@helixpharma.com,Chloe,Kim,customer,Helix Pharma,Product Owner,+91-9357561462,False,False,True,2024-01-06 21:17:00
+669,amit_brown434,amit.brown659@northwindtraders.com,Amit,Brown,customer,Northwind Traders,Founder,+91-9540044119,False,False,True,2025-12-26 23:56:30
+675,samantha_das760,samantha.das366@blueorbitsystems.com,Samantha,Das,customer,BlueOrbit Systems,IT Admin,+91-9818890168,False,False,True,2026-05-26 16:10:57
+711,wei_joshi774,wei.joshi827@titansteel.com,Wei,Joshi,customer,Titan Steel,Founder,+91-9022216259,False,False,True,2025-05-27 08:50:05
+729,manoj_iyer51,manoj.iyer358@meridianmotors.com,Manoj,Iyer,customer,Meridian Motors,CTO,+91-9917322226,False,False,True,2025-08-30 08:45:52
+760,yuki_gupta614,yuki.gupta181@vertexhealthcare.com,Yuki,Gupta,customer,Vertex Healthcare,Engineer,+91-9441356967,False,False,True,2025-01-23 16:03:01
+776,aarav_tanaka740,aarav.tanaka156@acmeglobalcorp.com,Aarav,Tanaka,customer,Acme Global Corp,Analyst,+91-9919530406,False,False,True,2024-06-25 04:37:32
+855,amit_nair691,amit.nair536@zenithanalytics.com,Amit,Nair,customer,Zenith Analytics,Founder,+91-9535195482,False,False,True,2024-12-03 15:27:45
+904,noah_gupta995,noah.gupta569@lumenlogistics.com,Noah,Gupta,customer,Lumen Logistics,Product Owner,+91-9341180730,False,False,True,2026-06-19 11:28:11
+971,aarav_johnson179,aarav.johnson867@redwoodenergy.com,Aarav,Johnson,customer,Redwood Energy,Founder,+91-9118496025,False,False,True,2026-02-19 09:06:20
+1132,manoj_patel235,manoj.patel197@zenithanalytics.com,Manoj,Patel,customer,Zenith Analytics,Founder,+91-9561741171,False,False,True,2025-02-10 01:20:48
+1141,carlos_kulkarni516,carlos.kulkarni379@pioneertelecom.com,Carlos,Kulkarni,customer,Pioneer Telecom,Engineer,+91-9488214311,False,False,True,2026-06-20 13:17:51
+1187,sneha_mehta932,sneha.mehta274@titansteel.com,Sneha,Mehta,customer,Titan Steel,Data Scientist,+91-9846053352,False,False,True,2024-02-21 19:57:25
+1192,omar_tanaka629,omar.tanaka745@blueorbitsystems.com,Omar,Tanaka,customer,BlueOrbit Systems,Analyst,+91-9936721724,False,False,True,2026-04-24 08:49:30
+1194,vivaan_rossi79,vivaan.rossi526@redwoodenergy.com,Vivaan,Rossi,customer,Redwood Energy,Product Owner,+91-9871255541,False,False,True,2026-01-15 17:08:51
+1220,rahul_singh851,rahul.singh171@atlasinsurance.com,Rahul,Singh,customer,Atlas Insurance,Analyst,+91-9440427436,False,False,True,2024-05-14 10:33:38
+1278,arjun_wright558,arjun.wright153@blueorbitsystems.com,Arjun,Wright,customer,BlueOrbit Systems,Engineer,+91-9867439939,False,False,True,2025-06-17 01:13:13
+1294,manoj_kulkarni835,manoj.kulkarni332@vertexhealthcare.com,Manoj,Kulkarni,customer,Vertex Healthcare,Product Owner,+91-9450041940,False,False,True,2025-09-11 18:07:09
+1322,ananya_wright257,ananya.wright837@skylinerealty.com,Ananya,Wright,customer,Skyline Realty,Product Owner,+91-9358513097,False,False,True,2025-07-15 11:19:25
+1336,ananya_das467,ananya.das847@helixpharma.com,Ananya,Das,customer,Helix Pharma,CTO,+91-9982699502,False,False,True,2023-12-14 10:02:26
+1396,lakshmi_khan684,lakshmi.khan994@orionfintech.com,Lakshmi,Khan,customer,Orion Fintech,Product Owner,+91-9276420132,False,False,True,2025-10-31 22:45:07
+1410,emily_reddy122,emily.reddy138@pioneertelecom.com,Emily,Reddy,customer,Pioneer Telecom,Engineer,+91-9800562937,False,False,False,2024-12-13 19:07:10
+1586,layla_brown169,layla.brown65@meridianmotors.com,Layla,Brown,customer,Meridian Motors,CTO,+91-9674668131,False,False,True,2024-06-16 10:12:23
+1594,olivia_brown324,olivia.brown215@evergreenfoods.com,Olivia,Brown,customer,Evergreen Foods,Data Scientist,+91-9668168262,False,False,True,2023-12-31 09:16:41
+1635,suresh_dubois589,suresh.dubois16@sapphirebanking.com,Suresh,Dubois,customer,Sapphire Banking,Founder,+91-9501922502,False,False,True,2026-09-18 22:41:23
+1752,fatima_rossi632,fatima.rossi627@acmeglobalcorp.com,Fatima,Rossi,customer,Acme Global Corp,Product Owner,+91-9599546571,False,False,True,2024-07-11 04:33:58
+1778,neha_garcia569,neha.garcia585@zenithanalytics.com,Neha,Garcia,customer,Zenith Analytics,Product Owner,+91-9531938672,False,False,True,2025-02-05 10:54:55

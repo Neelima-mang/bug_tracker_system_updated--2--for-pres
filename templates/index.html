@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SAMRAT - Bug Tracker System & Analytics Platform</title>
+    <!-- Google Fonts: Inter & JetBrains Mono (Confluence Stack) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b'
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#090d16'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- JSZip for Multi-Chart Package Download -->
+    <script src="/static/js/jszip.min.js"></script>
+    <!-- SortableJS for Drag and Drop Kanban -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=20261111_confluence_inter">
+</head>
+<body data-initial-tab="{{ active_tab|default('dashboard') }}" class="bg-[#f8fafc] text-slate-800 font-sans min-h-screen flex antialiased">
+    <!-- ========================================== -->
+    <!-- LEFT VERTICAL SIDEBAR (Matches Image 2) -->
+    <!-- ========================================== -->
+    <aside class="w-64 lg:w-72 bg-[#0c1a36] border-r border-[#1a2d52] flex flex-col flex-shrink-0 min-h-screen sticky top-0 h-screen overflow-y-auto z-40 select-none">
+        <!-- Logo Header (High-Visibility Modern App Emblem & Premium Typography) -->
+        <div class="px-5 py-5 border-b border-[#1a2d52] flex flex-col items-center justify-center text-center">
+            <div class="w-14 h-14 rounded-2xl bg-white p-2 shadow-[0_4px_20px_rgba(1,116,231,0.25)] border border-white/20 flex items-center justify-center mb-2.5 transition-transform hover:scale-105">
+                <img src="/static/img/ai_samrat_logo.png" alt="AI SAMRAT" class="w-full h-full object-contain">
+            </div>
+            <div class="leading-none select-none">
+                <div class="text-xl font-black tracking-tight flex items-center justify-center space-x-1" style="white-space: nowrap;">
+                    <span style="color: #0174E7; font-weight: 900; letter-spacing: -0.02em;">AI</span>
+                    <span style="color: #ffffff; font-weight: 900; margin-left: 3px; letter-spacing: -0.02em;">SAMRAT</span>
+                </div>
+                <p class="text-[10px] text-blue-200/80 font-bold tracking-widest uppercase mt-1">Bug Tracker System</p>
+            </div>
+        </div>
+
+        <!-- Vertical Navigation Links (Matches Image 2 & 1) -->
+        <nav class="flex-1 px-3 py-2 space-y-1.5" id="nav-tabs">
+            <!-- 1. Dashboard -->
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active w-full px-4 py-3.5 rounded-2xl text-sm font-bold transition-all flex items-center space-x-3 text-[#0174E7] bg-[#e8f1fd] shadow-sm">
+                <i class="fa-solid fa-chart-pie text-[#0174E7] w-5 text-center text-base"></i>
+                <span class="tracking-wide">Dashboard</span>
+            </button>
+
+            <!-- 2. Bug records -->
+            <button onclick="switchTab('tracker')" id="tab-tracker" class="tab-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all flex items-center space-x-3 text-slate-200 hover:text-white hover:bg-white/10">
+                <i class="fa-solid fa-list-check w-5 text-center text-slate-400 text-base"></i>
+                <span class="tracking-wide">Bug records</span>
+            </button>
+
+            <!-- 3. Visualization -->
+            <button onclick="switchTab('visualization')" id="tab-visualization" class="tab-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all flex items-center space-x-3 text-slate-200 hover:text-white hover:bg-white/10">
+                <i class="fa-solid fa-chart-line w-5 text-center text-cyan-400 text-base"></i>
+                <span class="tracking-wide">Visualization</span>
+            </button>
+
+            <!-- 5. Bug Log (Downside of Visualization) -->
+            <button onclick="openNewBugModal()" id="tab-bug-log" class="tab-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all flex items-center space-x-3 text-slate-200 hover:text-white hover:bg-white/10">
+                <i class="fa-solid fa-circle-plus w-5 text-center text-emerald-400 text-base"></i>
+                <span class="tracking-wide">Bug Log</span>
+            </button>
+
+            <!-- 6. Upload Data -->
+            <a href="/upload" id="tab-upload" class="tab-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition-all flex items-center space-x-3 text-slate-200 hover:text-white hover:bg-white/10">
+                <i class="fa-solid fa-cloud-arrow-up w-5 text-center text-sky-400 text-base"></i>
+                <span class="tracking-wide">Upload Data</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- RIGHT MAIN CONTAINER -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen bg-[#f8fafc] overflow-x-hidden">
+        <!-- Top Utility Header with Slicers, Export & Notifications -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 py-2.5 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Slicers on the Left (100% Dark Corporate Styling, No White Color) -->
+                <div class="flex flex-wrap items-center gap-2 text-xs flex-1">
+                    <div class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-[#0174E7] mr-1 shadow-2xs font-normal text-[11px] tracking-wider uppercase"><i class="fa-solid fa-filter text-[#0174E7]"></i><span>SLICERS</span></div>
+
+                    <!-- Product Slicer -->
+                    <div class="flex items-center bg-white rounded-lg px-2.5 py-1.5 border border-slate-300 hover:border-[#0174E7] slicer-container shadow-2xs transition">
+                        <span class="text-slate-600 font-semibold mr-1.5 text-[11px] uppercase tracking-wider">Product:</span>
+                        <select id="slicer-product" onchange="onSlicerSelectChange()" class="slicer-select bg-transparent text-slate-800 font-medium text-xs focus:outline-none cursor-pointer">
+                            <option value="all" style="background-color: #0f172a !important; color: #f1f5f9 !important;">All Products</option>
+                        </select>
+                    </div>
+
+                    <!-- Priority Slicer -->
+                    <div class="flex items-center bg-white rounded-lg px-2.5 py-1.5 border border-slate-300 hover:border-[#0174E7] slicer-container shadow-2xs transition">
+                        <span class="text-slate-600 font-semibold mr-1.5 text-[11px] uppercase tracking-wider">Priority:</span>
+                        <select id="slicer-priority" onchange="onSlicerSelectChange()" class="slicer-select bg-transparent text-slate-800 font-medium text-xs focus:outline-none cursor-pointer">
+                            <option value="all" style="background-color: #0f172a !important; color: #f1f5f9 !important;">All Priorities</option>
+                            <option value="urgent" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Urgent</option>
+                            <option value="high" style="background-color: #0f172a !important; color: #f1f5f9 !important;">High</option>
+                            <option value="medium" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Medium</option>
+                            <option value="low" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Low</option>
+                        </select>
+                    </div>
+
+                    <!-- Status Slicer -->
+                    <div class="flex items-center bg-white rounded-lg px-2.5 py-1.5 border border-slate-300 hover:border-[#0174E7] slicer-container shadow-2xs transition">
+                        <span class="text-slate-600 font-semibold mr-1.5 text-[11px] uppercase tracking-wider">Status:</span>
+                        <select id="slicer-status" onchange="onSlicerSelectChange()" class="slicer-select bg-transparent text-slate-800 font-medium text-xs focus:outline-none cursor-pointer">
+                            <option value="all" style="background-color: #0f172a !important; color: #f1f5f9 !important;">All Statuses</option>
+                            <option value="open" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Open</option>
+                            <option value="in_progress" style="background-color: #0f172a !important; color: #f1f5f9 !important;">In Progress</option>
+                            <option value="waiting_for_user" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Waiting for User</option>
+                            <option value="escalated" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Escalated</option>
+                            <option value="resolved" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Resolved</option>
+                            <option value="closed" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Closed</option>
+                        </select>
+                    </div>
+
+                    <!-- Team Slicer -->
+                    <div class="flex items-center bg-white rounded-lg px-2.5 py-1.5 border border-slate-300 hover:border-[#0174E7] slicer-container shadow-2xs transition">
+                        <span class="text-slate-600 font-semibold mr-1.5 text-[11px] uppercase tracking-wider">Team:</span>
+                        <select id="slicer-team" onchange="onSlicerSelectChange()" class="slicer-select bg-transparent text-slate-800 font-medium text-xs focus:outline-none cursor-pointer">
+                            <option value="all" style="background-color: #0f172a !important; color: #f1f5f9 !important;">All Squads</option>
+                        </select>
+                    </div>
+
+                    <!-- Type Slicer (NOC vs INC) -->
+                    <div class="flex items-center bg-white rounded-lg px-2.5 py-1.5 border border-slate-300 hover:border-[#0174E7] slicer-container shadow-2xs transition">
+                        <span class="text-slate-600 font-semibold mr-1.5 text-[11px] uppercase tracking-wider">Type:</span>
+                        <select id="slicer-type" onchange="onSlicerSelectChange()" class="slicer-select bg-transparent text-slate-800 font-medium text-xs focus:outline-none cursor-pointer">
+                            <option value="all" style="background-color: #0f172a !important; color: #f1f5f9 !important;">All Records (50)</option>
+                            <option value="noc" style="background-color: #0f172a !important; color: #f1f5f9 !important;">NOC (Network Ops)</option>
+                            <option value="inc" style="background-color: #0f172a !important; color: #f1f5f9 !important;">INC (Incident Tickets)</option>
+                        </select>
+                    </div>
+
+                    <!-- Time Slicer (Within Time vs Over Time) -->
+                    <div class="flex items-center bg-white rounded-lg px-2.5 py-1.5 border border-slate-300 hover:border-[#0174E7] slicer-container shadow-2xs transition">
+                        <span class="text-slate-600 font-semibold mr-1.5 text-[11px] uppercase tracking-wider">Time:</span>
+                        <select id="slicer-time" onchange="onSlicerSelectChange()" class="slicer-select bg-transparent text-slate-800 font-medium text-xs focus:outline-none cursor-pointer">
+                            <option value="all" style="background-color: #0f172a !important; color: #f1f5f9 !important;">All Timings</option>
+                            <option value="within_time" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Within Time (SLA Met)</option>
+                            <option value="over_time" style="background-color: #0f172a !important; color: #f1f5f9 !important;">Over Time (SLA Breached)</option>
+                        </select>
+                    </div>
+
+                    <!-- Reset Filters -->
+                    <button onclick="resetFilters()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-lg border border-slate-300 font-medium text-xs transition flex items-center space-x-1 shadow-2xs" title="Reset Filters"><i class="fa-solid fa-arrow-rotate-left text-slate-500"></i><span>Reset</span></button>
+
+                    <!-- Display Option for Selected Slicers -->
+                    <button id="btn-display-slicers" onclick="onDisplayClick()" class="px-3.5 py-1.5 bg-[#0174E7] hover:bg-[#005bb5] active:scale-95 text-white rounded-lg font-medium text-xs transition flex items-center space-x-1.5 shadow-2xs cursor-pointer border border-[#0174E7] ml-0.5" title="Click Display to reflect selected slicers on dashboard">
+                        <i id="btn-display-icon" class="fa-solid fa-eye text-white text-[11px]"></i>
+                        <span id="btn-display-text">Display</span>
+                        <span id="display-badge" class="ml-1 px-1.5 py-0.2 bg-white text-[#0174E7] rounded-full text-[10px] font-semibold">0</span>
+                    </button>
+                </div>
+
+                <!-- Right Utility Actions: Export & Notifications -->
+                <div class="flex items-center space-x-2.5">
+                    <!-- Export Dropdown -->
+                    <div class="relative group">
+                        <button class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition border border-slate-300 flex items-center space-x-1.5">
+                            <i class="fa-solid fa-download text-[11px]"></i>
+                            <span>Export</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] ml-0.5"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-xl py-1.5 hidden group-hover:block z-50">
+                            <a href="/api/export/csv" class="flex items-center px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-700 font-semibold">
+                                <i class="fa-solid fa-file-csv text-emerald-400 mr-2.5"></i> Export to CSV
+                            </a>
+                            <a href="/api/export/excel" class="flex items-center px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-700 font-semibold">
+                                <i class="fa-solid fa-file-excel text-emerald-400 mr-2.5"></i> Export to Excel (.xlsx)
+                            </a>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <a href="/report" target="_blank" class="flex items-center px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-700 font-semibold">
+                                <i class="fa-solid fa-print text-indigo-400 mr-2.5"></i> Printable Report
+                            </a>
+                            <div class="border-t border-slate-200 my-1"></div>
+                            <a href="/download-zip" download="bug_tracker_system_updated.zip" class="flex items-center px-4 py-2 text-xs text-blue-600 hover:bg-blue-50 font-bold">
+                                <i class="fa-solid fa-file-zipper text-blue-500 mr-2.5"></i> Download Project ZIP
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="relative group">
+                        <button class="p-1.5 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-300 relative">
+                            <i class="fa-regular fa-bell text-xs"></i>
+                            <span id="notif-badge" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-[9px] font-bold text-slate-900 rounded-full flex items-center justify-center">19</span>
+                        </button>
+                        <div id="notif-dropdown" class="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-xl p-3.5 hidden group-hover:block z-50">
+                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+                                <span class="font-semibold text-xs text-slate-800">Recent Notifications & Breaches</span>
+                                <span class="text-[10px] text-slate-500">Latest alerts</span>
+                            </div>
+                            <div id="notif-list" class="space-y-2 max-h-72 overflow-y-auto text-xs text-slate-700">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slicers Replication Line (Displays selected slicer fields after clicking 'Display') -->
+            <div id="slicers-replication-line" class="mt-2 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs transition-all duration-200" style="display: none;">
+                <div class="flex flex-wrap items-center gap-1.5" id="selected-slicers-container">
+                    <span class="text-[11px] font-normal uppercase tracking-wider text-[#01164D] flex items-center space-x-1.5 mr-1">
+                        <i class="fa-solid fa-layer-group text-[#0174E7]"></i>
+                        <span>Selected Slicers:</span>
+                    </span>
+                    <span id="rep-product" style="display: none;" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0174E7] font-normal border border-blue-300 text-xs shadow-2xs transition items-center space-x-1"></span>
+                    <span id="rep-priority" style="display: none;" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0174E7] font-normal border border-blue-300 text-xs shadow-2xs transition items-center space-x-1"></span>
+                    <span id="rep-status" style="display: none;" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0174E7] font-normal border border-blue-300 text-xs shadow-2xs transition items-center space-x-1"></span>
+                    <span id="rep-team" style="display: none;" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0174E7] font-normal border border-blue-300 text-xs shadow-2xs transition items-center space-x-1"></span>
+                    <span id="rep-type" style="display: none;" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0174E7] font-normal border border-blue-300 text-xs shadow-2xs transition items-center space-x-1"></span>
+                    <span id="rep-time" style="display: none;" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0174E7] font-normal border border-blue-300 text-xs shadow-2xs transition items-center space-x-1"></span>
+                    <span id="rep-empty-notice" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 font-normal border border-slate-200 text-xs italic">All records selected (No specific filter applied)</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <label class="hidden sm:inline-flex items-center space-x-1 text-[11px] text-slate-500 cursor-pointer select-none hover:text-slate-700">
+                        <input type="checkbox" id="toggle-filter-dropdowns" onchange="toggleFilterDropdownsVisibility()" class="rounded text-[#0174E7] focus:ring-0">
+                        <span>Show only selected dropdowns above</span>
+                    </label>
+                    <div id="rep-match-count" class="text-[11px] font-normal text-[#0174E7] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200 shadow-2xs">
+                        50 matching bugs
+                    </div>
+                </div>
+            </div>
+        </header>
+
+<main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+
+    <!-- Global Datalists for Custom X & Y Axis Inputs -->
+    <datalist id="x-axis-suggestions">
+        <option value="Product">
+        <option value="Priority">
+        <option value="Status">
+        <option value="Squad / Team">
+        <option value="Assignee / Developer">
+        <option value="Affected Module">
+        <option value="Ticket Type (NOC/INC)">
+        <option value="SLA Timing (Within/Over)">
+        <option value="Reporting Channel">
+        <option value="Month">
+        <option value="Category">
+    </datalist>
+
+    <datalist id="y-axis-suggestions">
+        <option value="Total Bug Count">
+        <option value="Avg Resolution Hours">
+        <option value="SLA Breaches Count">
+        <option value="Within SLA Target Count">
+        <option value="Open / Active Bugs">
+        <option value="Resolved / Closed Bugs">
+        <option value="Avg First Response Hours">
+    </datalist>
+
+
+        <!-- ========================================== -->
+        <!-- TAB 1: ANALYTICS DASHBOARD (POWER BI STYLE) -->
+        <!-- ========================================== -->
+        <style>
+            /* Confluence Typography System (Matches Uploaded Reference Image Exactly) */
+            #view-dashboard h1,
+            #view-dashboard .app-main-heading,
+            #view-dashboard .executive-heading-bold {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                font-size: 1.5rem !important; /* 24px - Spaces Directory */
+                font-weight: 700 !important; /* Bold */
+                letter-spacing: -0.025em !important; /* tracking-tight */
+                line-height: 2rem !important;
+                color: #0f172a !important; /* slate-900 */
+            }
+            #view-dashboard h2,
+            #view-dashboard h3,
+            #view-dashboard .card-title {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                font-size: 1rem !important; /* 16px - Card title */
+                font-weight: 700 !important; /* Bold */
+                letter-spacing: -0.015em !important;
+                color: #0f172a !important;
+            }
+            #view-dashboard .app-info-subtitle,
+            #view-dashboard .executive-subtitle-info {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                font-size: 0.875rem !important; /* 14px - Browse team workspaces... */
+                font-weight: 400 !important; /* Normal */
+                line-height: 1.25rem !important;
+                color: #64748b !important; /* slate-500 */
+                margin-top: 0.25rem !important;
+            }
+            #view-dashboard .kpi-number {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                font-size: 1.875rem !important; /* 30px */
+                font-weight: 700 !important; /* Bold */
+                letter-spacing: -0.03em !important;
+                color: #0f172a !important;
+                font-variant-numeric: tabular-nums;
+            }
+            #view-dashboard .kpi-label {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                font-size: 0.75rem !important; /* 12px */
+                font-weight: 600 !important; /* Semibold */
+                color: #64748b !important; /* slate-500 */
+                text-transform: uppercase !important;
+                letter-spacing: 0.05em !important;
+            }
+            #view-dashboard .kpi-subtext {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                font-size: 0.75rem !important; /* 12px */
+                font-weight: 400 !important; /* Normal */
+                color: #64748b !important; /* slate-500 */
+            }
+            #view-dashboard button[onclick="downloadAllCharts()"],
+            #view-dashboard .btn-download-charts-exempt,
+            #view-dashboard .btn-download-charts-exempt * {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+                color: #ffffff !important;
+                font-weight: 500 !important;
+            }
+        </style>
+        <section id="view-dashboard" class="tab-view space-y-6">
+
+            <!-- Top KPI Cards Grid (Matches Uploaded Confluence Reference Image) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                <!-- 1. Total Bugs -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition shadow-2xs">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="kpi-label text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Bugs</span>
+                        <div class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-number text-3xl font-bold text-slate-900 tracking-tight" id="kpi-total">50</div>
+                    <div class="mt-1 flex items-center text-xs text-slate-500 font-normal">
+                        <span class="kpi-subtext">Reported in cycle</span>
+                    </div>
+                </div>
+
+                <!-- 2. Open / Active -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition shadow-2xs">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="kpi-label text-xs font-semibold text-slate-500 uppercase tracking-wider">Open / Active</span>
+                        <div class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-number text-3xl font-bold text-slate-900 tracking-tight" id="kpi-open">11</div>
+                    <div class="mt-1 flex items-center text-xs text-slate-500 font-normal">
+                        <span class="kpi-subtext">Active in backlog</span>
+                    </div>
+                </div>
+
+                <!-- 3. Critical / High -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition shadow-2xs">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="kpi-label text-xs font-semibold text-slate-500 uppercase tracking-wider">Critical / High</span>
+                        <div class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-number text-3xl font-bold text-slate-900 tracking-tight" id="kpi-critical">22</div>
+                    <div class="mt-1 flex items-center text-xs text-slate-500 font-normal">
+                        <span class="kpi-subtext">P1 & P2 urgent</span>
+                    </div>
+                </div>
+
+                <!-- 4. Resolved % -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition shadow-2xs">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="kpi-label text-xs font-semibold text-slate-500 uppercase tracking-wider">Resolved %</span>
+                        <div class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-number text-3xl font-bold text-slate-900 tracking-tight" id="kpi-rate">78.0%</div>
+                    <div class="mt-1 flex items-center text-xs text-slate-500 font-normal">
+                        <span id="kpi-completed-count" class="kpi-subtext">39 Resolved</span>
+                    </div>
+                </div>
+
+                <!-- 5. Within SLA -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition shadow-2xs">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="kpi-label text-xs font-semibold text-slate-500 uppercase tracking-wider">Within SLA</span>
+                        <div class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-number text-3xl font-bold text-slate-900 tracking-tight" id="kpi-within-count-badge">31</div>
+                    <div class="mt-1 flex items-center text-xs text-slate-500 font-normal">
+                        <span id="kpi-within-rate-badge" class="kpi-subtext">62.0% on-time</span>
+                    </div>
+                </div>
+
+                <!-- 6. SLA Breached -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 transition shadow-2xs">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="kpi-label text-xs font-semibold text-slate-500 uppercase tracking-wider">SLA Breached</span>
+                        <div class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center text-[10px]">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-number text-3xl font-bold text-slate-900 tracking-tight" id="kpi-sla-breaches">19</div>
+                    <div class="mt-1 flex items-center text-xs text-slate-500 font-normal">
+                        <span id="kpi-sla-rate" class="kpi-subtext">38.0% breach rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXECUTIVE 4-CHART ANALYTICS GRID (EXACTLY 4 CHARTS IN DASHBOARD COLUMN) -->
+            <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center text-base shadow-2xs">
+                            <i class="fa-solid fa-chart-column text-slate-700"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <h1 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading executive-heading-bold">Executive Analytics Grid</h1>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">4 Core Charts</span>
+                            </div>
+                            <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle executive-subtitle-info">Defect volume timeline, pipeline distribution, SLA targets, and dynamic dimension analytics</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button type="button" onclick="downloadAllCharts()" class="btn-download-charts-exempt px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium transition flex items-center space-x-2 shadow-xs cursor-pointer" title="Download all visual charts">
+                            <i class="fa-solid fa-file-arrow-down text-sm text-white"></i>
+                            <span class="text-white font-medium">Download Charts</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2x2 Grid: Compact 4 Charts on Dashboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+                    <!-- Chart 1: Dynamic Visual Studio Chart (Live Synced with Visualization Tab) -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <h3 id="dash-dynamic-chart-title" class="text-base font-bold text-slate-900 tracking-tight flex items-center space-x-2">
+                                    <span class="text-slate-900 font-bold">Dynamic Visual: Product / Service vs Bug Count</span>
+                                </h3>
+                                <p class="text-xs font-normal text-slate-500 mt-0.5">Live dimension sync</p>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <button type="button" onclick="switchTab('visualization')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium border border-slate-200 transition flex items-center space-x-1 shadow-2xs" title="Change X & Y Axes">
+                                    <i class="fa-solid fa-sliders text-xs text-slate-500"></i>
+                                    <span class="text-slate-700 font-medium">Axes</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="h-44 relative flex items-center justify-center">
+                            <canvas id="chart-custom-dash"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Monthly Bug Inflow vs Resolution Trend -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 tracking-tight">Monthly Bug Inflow vs Resolution Trend</h3>
+                                <p class="text-xs font-normal text-slate-500 mt-0.5">Reported vs resolved velocity</p>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded-md border border-slate-200">Velocity</span>
+                            </div>
+                        </div>
+                        <div class="h-44 relative">
+                            <canvas id="chart-monthly-trend"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 3: Bug Status Breakdown (Doughnut) -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 tracking-tight">Bug Status Breakdown</h3>
+                                <p class="text-xs font-normal text-slate-500 mt-0.5">Ticket pipeline distribution</p>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded-md border border-slate-200">Pipeline</span>
+                            </div>
+                        </div>
+                        <div class="h-44 relative flex items-center justify-center">
+                            <canvas id="chart-status"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 4: SLA Target Compliance vs Breaches (Stacked/Bar) -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 tracking-tight">SLA Target Compliance vs Breaches</h3>
+                                <p class="text-xs font-normal text-slate-500 mt-0.5">Targets met vs breaches by priority</p>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 font-medium rounded-md border border-slate-200">SLA Adherence</span>
+                            </div>
+                        </div>
+                        <div class="h-44 relative">
+                            <canvas id="chart-sla"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: BUG TRACKER & KANBAN BOARD -->
+        <!-- ========================================== -->
+        <section id="view-tracker" class="tab-view hidden space-y-4">
+            <!-- Bug Records Executive Header Banner -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center text-xl shadow-2xs flex-shrink-0">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2.5">
+                            <h1 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Bug Records & Defect Inventory</h1>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">50 Active Records</span>
+                        </div>
+                        <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle">Searchable bug registry, triage lifecycle, and drag-and-drop Kanban workflow</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2.5">
+                    <button onclick="openNewBugModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-circle-plus text-xs"></i>
+                        <span>Log New Bug</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls & View Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
+                <div class="flex items-center space-x-3 flex-1 max-w-md">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-500"></i>
+                        <input type="text" id="tracker-search" oninput="applyFilters()" placeholder="Search bugs by ID, title, module, assignee..." class="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 shadow-2xs">
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <!-- View toggle -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-300 text-xs font-bold">
+                        <button onclick="setTrackerView('table')" id="btn-view-table" class="px-3 py-1.5 rounded-md font-bold text-white bg-[#0174E7] transition flex items-center space-x-1.5 shadow-xs">
+                            <i class="fa-solid fa-table-list"></i>
+                            <span>Table Grid</span>
+                        </button>
+                        <button onclick="setTrackerView('kanban')" id="btn-view-kanban" class="px-3 py-1.5 rounded-md font-bold text-slate-700 hover:text-slate-900 transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-columns"></i>
+                            <span>Kanban Board</span>
+                        </button>
+                    </div>
+
+                    <span class="text-xs text-slate-500" id="tracker-count-badge">50 bugs</span>
+                </div>
+            </div>
+
+            <!-- TABLE VIEW -->
+            <div id="tracker-table-container" class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-slate-100 text-slate-800 uppercase text-[11px] font-extrabold tracking-wider border-b border-slate-300">
+                            <tr>
+                                <th class="py-3 px-4">Bug Ref</th>
+                                <th class="py-3 px-4">Priority</th>
+                                <th class="py-3 px-4">Status</th>
+                                <th class="py-3 px-4">Subject</th>
+                                <th class="py-3 px-4">Product / Module</th>
+                                <th class="py-3 px-4">Assignee</th>
+                                <th class="py-3 px-4">Reported</th>
+                                <th class="py-3 px-4">SLA State</th>
+                                <th class="py-3 px-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tracker-table-body" class="divide-y divide-slate-800">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- KANBAN BOARD VIEW -->
+            <div id="tracker-kanban-container" class="hidden grid grid-cols-1 md:grid-cols-5 gap-3.5">
+                <!-- Open Column -->
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col min-h-[500px]">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                            <span class="font-semibold text-xs text-slate-800">Open</span>
+                        </div>
+                        <span id="count-kanban-open" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">0</span>
+                    </div>
+                    <div id="kanban-col-open" data-status="open" class="kanban-dropzone flex-1 space-y-2.5 overflow-y-auto max-h-[650px] p-1">
+                        <!-- Cards -->
+                    </div>
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col min-h-[500px]">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span class="font-semibold text-xs text-slate-800">In Progress</span>
+                        </div>
+                        <span id="count-kanban-in_progress" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">0</span>
+                    </div>
+                    <div id="kanban-col-in_progress" data-status="in_progress" class="kanban-dropzone flex-1 space-y-2.5 overflow-y-auto max-h-[650px] p-1">
+                        <!-- Cards -->
+                    </div>
+                </div>
+
+                <!-- Waiting / Escalated Column -->
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col min-h-[500px]">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <span class="font-semibold text-xs text-slate-800">Waiting / Escalated</span>
+                        </div>
+                        <span id="count-kanban-waiting" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">0</span>
+                    </div>
+                    <div id="kanban-col-waiting" data-status="waiting_for_user" class="kanban-dropzone flex-1 space-y-2.5 overflow-y-auto max-h-[650px] p-1">
+                        <!-- Cards -->
+                    </div>
+                </div>
+
+                <!-- Resolved Column -->
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col min-h-[500px]">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                            <span class="font-semibold text-xs text-slate-800">Resolved</span>
+                        </div>
+                        <span id="count-kanban-resolved" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">0</span>
+                    </div>
+                    <div id="kanban-col-resolved" data-status="resolved" class="kanban-dropzone flex-1 space-y-2.5 overflow-y-auto max-h-[650px] p-1">
+                        <!-- Cards -->
+                    </div>
+                </div>
+
+                <!-- Closed Column -->
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col min-h-[500px]">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span class="font-semibold text-xs text-slate-800">Closed</span>
+                        </div>
+                        <span id="count-kanban-closed" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">0</span>
+                    </div>
+                    <div id="kanban-col-closed" data-status="closed" class="kanban-dropzone flex-1 space-y-2.5 overflow-y-auto max-h-[650px] p-1">
+                        <!-- Cards -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: DATA PREPARATION & QUALITY (STAGE 02) -->
+        <!-- ========================================== -->
+        <section id="view-data-quality" class="tab-view hidden space-y-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 font-bold text-xs uppercase tracking-wide border border-emerald-500/30">Stage 02 Checklist</span>
+                            <h1 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Data Cleaning, Hygiene & Quality Audit</h1>
+                        </div>
+                        <p class="text-sm font-normal text-slate-500 mt-1 max-w-3xl app-info-subtitle">
+                            Following the project roadmap: review columns, correct formats, remove duplicates, inspect missing values, and validate foreign key relationships before storage.
+                        </p>
+                    </div>
+
+                    <!-- Hygiene Score Badge -->
+                    <div class="flex items-center space-x-3 bg-[#f8fafc] px-4 py-2.5 rounded-xl border border-slate-700">
+                        <div class="w-12 h-12 rounded-full border-4 border-emerald-500 flex items-center justify-center font-bold text-emerald-400 text-base" id="dq-score">
+                            94%
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-slate-800">Data Hygiene Score</div>
+                            <div class="text-[11px] text-emerald-400 font-medium">Production Grade Clean</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quality Stats Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-5">
+                    <div class="bg-[#f8fafc]/80 p-3 rounded-lg border border-slate-200">
+                        <div class="text-slate-500 text-[11px]">Total Bug Records</div>
+                        <div class="text-xl font-bold text-slate-900 mt-1" id="dq-records">50</div>
+                        <div class="text-[10px] text-emerald-400 mt-0.5">100% Parsed</div>
+                    </div>
+                    <div class="bg-[#f8fafc]/80 p-3 rounded-lg border border-slate-200">
+                        <div class="text-slate-500 text-[11px]">Duplicate Records</div>
+                        <div class="text-xl font-bold text-emerald-400 mt-1" id="dq-duplicates">0</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5">Unique Ticket Numbers</div>
+                    </div>
+                    <div class="bg-[#f8fafc]/80 p-3 rounded-lg border border-slate-200">
+                        <div class="text-slate-500 text-[11px]">Unassigned Tickets</div>
+                        <div class="text-xl font-bold text-amber-400 mt-1" id="dq-unassigned">2</div>
+                        <div class="text-[10px] text-amber-500/80 mt-0.5">Requires Triage (#48, #49)</div>
+                    </div>
+                    <div class="bg-[#f8fafc]/80 p-3 rounded-lg border border-slate-200">
+                        <div class="text-slate-500 text-[11px]">Inconsistent Timestamps</div>
+                        <div class="text-xl font-bold text-emerald-400 mt-1" id="dq-inconsistent-dates">0</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5">All Created ≤ Resolved</div>
+                    </div>
+                    <div class="bg-[#f8fafc]/80 p-3 rounded-lg border border-slate-200">
+                        <div class="text-slate-500 text-[11px]">Audit Logs Tracked</div>
+                        <div class="text-xl font-bold text-slate-900 mt-1" id="dq-history-count">254</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5">Full Audit Trail</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column Inspection Table -->
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900 tracking-tight">Schema & Column-Wise Quality Inspection</h3>
+                        <p class="text-xs font-semibold text-slate-600">Analysis of 30 dataset attributes from Excel/CSV upload</p>
+                    </div>
+                    <span class="text-xs text-slate-500">Auto-audited via Pandas Engine</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-700">
+                        <thead class="bg-[#f8fafc] text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-4">Column Name</th>
+                                <th class="py-2.5 px-4">Data Type</th>
+                                <th class="py-2.5 px-4">Missing / Null Count</th>
+                                <th class="py-2.5 px-4">Missing %</th>
+                                <th class="py-2.5 px-4">Status & Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dq-columns-body" class="divide-y divide-slate-800">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: DATABASE & SQL EXPLORER (STAGE 03) -->
+        <!-- ========================================== -->
+        <section id="view-database" class="tab-view hidden space-y-6">
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                <div class="flex items-center space-x-2">
+                    <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 font-bold text-xs uppercase tracking-wide border border-indigo-500/30">Stage 03 Verification</span>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Database Storage & SQL Query Console</h1>
+                </div>
+                <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle">
+                    Roadmap Step: Organized database storage loaded with cleaned records, foreign key constraints, and performance indexes. Execute interactive SQL queries below.
+                </p>
+
+                <!-- Database stats pills -->
+                <div class="flex flex-wrap gap-2 mt-4 text-xs">
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">tickets:</strong> 50 rows
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">users:</strong> 73 rows
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">messages:</strong> 120 rows
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">ticket_history:</strong> 254 rows
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">notifications:</strong> 204 rows
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">categories:</strong> 15 rows
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                        <strong class="text-white">teams:</strong> 8 squads
+                    </span>
+                </div>
+            </div>
+
+            <!-- SQL Query Console -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-slate-800">Interactive Query Terminal (SELECT Queries Only)</span>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs text-slate-500">Presets:</span>
+                        <select id="sql-presets" onchange="loadSqlPreset()" class="bg-slate-800 border border-slate-700 rounded text-xs text-slate-100 px-2 py-1 focus:outline-none">
+                            <option value="">Choose a sample query...</option>
+                            <option value="1">SLA Breached Tickets with Assignee & Team</option>
+                            <option value="2">Developer Resolution Count & Avg Hours</option>
+                            <option value="3">Unresolved High/Urgent Defects</option>
+                            <option value="4">Category Count with Default SLA</option>
+                            <option value="5">Recent Audit Log History Transitions</option>
+                        </select>
+                    </div>
+                </div>
+
+                <textarea id="sql-query-input" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 font-mono text-xs text-emerald-400 focus:outline-none focus:border-emerald-500 shadow-inner" placeholder="SELECT * FROM tickets LIMIT 10;">SELECT ticket_number, priority, status, product_or_service, sla_breached, created_at FROM tickets WHERE sla_breached = 1 LIMIT 10;</textarea>
+
+                <div class="flex items-center justify-between">
+                    <button onclick="executeSqlQuery()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition flex items-center space-x-2">
+                        <i class="fa-solid fa-play text-[10px]"></i>
+                        <span>Execute Query</span>
+                    </button>
+                    <span id="sql-status" class="text-xs text-slate-500">Ready</span>
+                </div>
+
+                <!-- Query Result Table -->
+                <div id="sql-result-container" class="mt-4 overflow-x-auto max-h-96 border border-slate-200 rounded-lg">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 5: TECHNOLOGY ROADMAP (STAGE 01-06) -->
+        <!-- ========================================== -->
+        <section id="view-roadmap" class="tab-view hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <div class="max-w-3xl">
+                    <span class="px-2.5 py-1 rounded bg-teal-500/10 text-teal-400 font-bold text-xs uppercase tracking-wide border border-teal-500/30">End-to-End Workflow</span>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1 app-main-heading">Bug Tracking System - Internship Technology Roadmap</h1>
+                    <p class="text-sm font-normal text-slate-500 mt-1 leading-relaxed app-info-subtitle">
+                        A structured data analytics workflow designed to collect, store, clean, analyse, and visualise bug records. Below is the full implementation matrix fulfilling all requirements submitted for the project.
+                    </p>
+                </div>
+
+                <!-- 6 Step Flowchart Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                    <!-- Step 01 -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">01 Collect Data</span>
+                            <i class="fa-solid fa-file-excel text-emerald-400 text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white">Excel / CSV Spreadsheet</h4>
+                        <p class="text-xs text-slate-500 mt-1">Capture bug details in structured files: Bug_ID, Title, Priority, Severity, Status, Dates, Assignee.</p>
+                        <div class="mt-3 text-[11px] text-emerald-400/90 font-medium">✓ Implemented: 10 clean CSV datasets stored</div>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">02 Prepare Data</span>
+                            <i class="fa-solid fa-filter text-emerald-400 text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white">Microsoft Excel & Python Cleaning</h4>
+                        <p class="text-xs text-slate-500 mt-1">Review columns, correct formats, remove duplicates, check missing values and normalize category names.</p>
+                        <div class="mt-3 text-[11px] text-emerald-400/90 font-medium">✓ Implemented: 94% Hygiene Score audited</div>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">03 Store Data</span>
+                            <i class="fa-solid fa-database text-emerald-400 text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white">MySQL / SQLite / MongoDB</h4>
+                        <p class="text-xs text-slate-500 mt-1">Load cleaned records into relational database tables with constraints, indexes and querying capability.</p>
+                        <div class="mt-3 text-[11px] text-emerald-400/90 font-medium">✓ Implemented: SQLite DB with 10 relational tables</div>
+                    </div>
+
+                    <!-- Step 04 -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">04 Analyse Data</span>
+                            <i class="fa-brands fa-python text-emerald-400 text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white">Python (Pandas & NumPy)</h4>
+                        <p class="text-xs text-slate-500 mt-1">Compute bug counts, resolution duration, SLA breach metrics, developer workloads, and monthly trends.</p>
+                        <div class="mt-3 text-[11px] text-emerald-400/90 font-medium">✓ Implemented: analytics_engine.py with vector math</div>
+                    </div>
+
+                    <!-- Step 05 -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">05 Build Dashboard</span>
+                            <i class="fa-solid fa-chart-column text-emerald-400 text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white">Power BI Style Visuals & Slicers</h4>
+                        <p class="text-xs text-slate-500 mt-1">Interactive KPI cards, status/priority charts, trendlines, developer-wise resolution, and dynamic slicers.</p>
+                        <div class="mt-3 text-[11px] text-emerald-400/90 font-medium">✓ Implemented: 8 Chart.js visuals & slicers</div>
+                    </div>
+
+                    <!-- Step 06 -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 hover:border-emerald-500/40 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10">06 Final Output</span>
+                            <i class="fa-solid fa-file-contract text-emerald-400 text-lg"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white">Bug Analytics Dashboard + Project Report</h4>
+                        <p class="text-xs text-slate-500 mt-1">Explain major findings, pending bottlenecks, CSAT satisfaction, and strategic recommendations.</p>
+                        <div class="mt-3 text-[11px] text-emerald-400/90 font-medium">✓ Implemented: Report view + Executive summary</div>
+                    </div>
+                </div>
+
+                <!-- Suggested Columns vs Implemented Schema Table -->
+                <div class="mt-8 border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="bg-[#f8fafc] px-4 py-3 border-b border-slate-200">
+                        <h3 class="text-xs font-semibold text-slate-800">Roadmap Specification vs Implemented Architecture</h3>
+                    </div>
+                    <div class="overflow-x-auto text-xs">
+                        <table class="w-full text-left text-slate-300">
+                            <thead class="bg-[#f8fafc]/50 text-slate-500 text-[10px] uppercase">
+                                <tr>
+                                    <th class="py-2.5 px-4">Roadmap Requirement</th>
+                                    <th class="py-2.5 px-4">Role & Technology</th>
+                                    <th class="py-2.5 px-4">System Implementation</th>
+                                    <th class="py-2.5 px-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono text-emerald-400">Excel / CSV</td>
+                                    <td class="py-2.5 px-4">Input data collection & preparation</td>
+                                    <td class="py-2.5 px-4">10 structured CSV tables with 50 ticket instances</td>
+                                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">Complete</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono text-emerald-400">MySQL / SQLite</td>
+                                    <td class="py-2.5 px-4">Database storage & querying</td>
+                                    <td class="py-2.5 px-4">SQLite relational database with indexes and foreign keys</td>
+                                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">Complete</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono text-emerald-400">Python</td>
+                                    <td class="py-2.5 px-4">Data cleaning, analysis & metrics</td>
+                                    <td class="py-2.5 px-4">Pandas & NumPy analytics engine (durations, KPIs, trends)</td>
+                                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">Complete</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono text-emerald-400">Power BI / Web App</td>
+                                    <td class="py-2.5 px-4">Interactive dashboard visuals & slicers</td>
+                                    <td class="py-2.5 px-4">Responsive Web Dashboard with Chart.js, KPI cards & Kanban</td>
+                                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">Complete</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono text-emerald-400">Documentation</td>
+                                    <td class="py-2.5 px-4">Methodology, findings & conclusion</td>
+                                    <td class="py-2.5 px-4">Automated findings generator & formal project report view</td>
+                                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px]">Complete</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 6: EXECUTIVE INSIGHTS & REPORT (STAGE 06) -->
+        <!-- ========================================== -->
+        <section id="view-insights" class="tab-view hidden space-y-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 font-bold text-xs uppercase tracking-wide border border-amber-500/30">Stage 06 Deliverable</span>
+                        <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-1 app-main-heading">Bug Analytics Report & Key Findings</h1>
+                        <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle">Automated synthesis of resolution performance, bottlenecks, and strategic engineering recommendations.</p>
+                    </div>
+                    <a href="/report" target="_blank" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold border border-slate-700 transition flex items-center space-x-2">
+                        <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                        <span>Open Printable Project Report</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <!-- Major Findings -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center space-x-2 text-emerald-400">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <h3 class="font-bold text-xs uppercase tracking-wide text-white">Major Findings</h3>
+                        </div>
+                        <ul id="insights-findings-list" class="space-y-2 text-xs text-slate-700">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Critical Bottlenecks -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center space-x-2 text-rose-400">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <h3 class="font-bold text-xs uppercase tracking-wide text-white">Identified Bottlenecks</h3>
+                        </div>
+                        <ul id="insights-bottlenecks-list" class="space-y-2 text-xs text-slate-700">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div class="flex items-center space-x-2 text-blue-400">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <h3 class="font-bold text-xs uppercase tracking-wide text-white">Actionable Recommendations</h3>
+                        </div>
+                        <ul id="insights-recommendations-list" class="space-y-2 text-xs text-slate-700">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: VISUALIZATION (POWER BI GALLERY) -->
+        <!-- ========================================== -->
+        <section id="view-visualization" class="tab-view hidden space-y-6">
+
+            
+            <!-- ======================================================== -->
+            <!-- HERO: INTERACTIVE X & Y AXIS CUSTOM CHART STUDIO -->
+            <!-- ======================================================== -->
+            <div class="bg-white p-6 rounded-2xl border-2 border-cyan-500/40 shadow-sm space-y-5">
+                <!-- Top Bar with Title -->
+                <div class="pb-2 border-b border-slate-100">
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Dynamic X & Y Axis Visualizer</h1>
+                    <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle">Select dimensions and metrics to generate instant on-the-fly cross-tabulations</p>
+                </div>
+
+                <!-- Studio Controls Grid: X-Axis, Y-Axis, Chart Type & Action Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end bg-slate-50 p-5 rounded-xl border border-slate-300 shadow-2xs">
+                    <!-- X-Axis Input (5 cols) -->
+                    <div class="md:col-span-5 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label for="viz-x-input" class="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center space-x-1.5">
+                                <i class="fa-solid fa-arrows-left-right text-cyan-400"></i>
+                                <span>X-Axis (Dimension / Column)</span>
+                            </label>
+                            <span class="text-[10px] text-slate-500">Type or select</span>
+                        </div>
+                        <input type="text" id="viz-x-input" list="x-axis-suggestions" value="Product" placeholder="e.g. Product, Priority, Status, Team..."
+                               class="w-full bg-white text-slate-900 text-xs rounded-lg px-3 py-2.5 border border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-100 font-bold focus:outline-none shadow-2xs"
+                               onchange="applyCustomAxis('viz')"
+                               onkeydown="if(event.key === 'Enter') applyCustomAxis('viz')">
+                        <!-- Quick Chips for X-Axis -->
+                        <div class="flex flex-wrap gap-1 pt-1">
+                            <button type="button" onclick="setAxis('x', 'Product')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Product</button>
+                            <button type="button" onclick="setAxis('x', 'Priority')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Priority</button>
+                            <button type="button" onclick="setAxis('x', 'Status')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Status</button>
+                            <button type="button" onclick="setAxis('x', 'Squad')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Squad</button>
+                            <button type="button" onclick="setAxis('x', 'Developer')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Developer</button>
+                            <button type="button" onclick="setAxis('x', 'Type')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Type</button>
+                            <button type="button" onclick="setAxis('x', 'SLA')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">SLA</button>
+                            <button type="button" onclick="setAxis('x', 'Month')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Month</button>
+                        </div>
+                    </div>
+
+                    <!-- Y-Axis Input (5 cols) -->
+                    <div class="md:col-span-5 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label for="viz-y-input" class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center space-x-1.5">
+                                <i class="fa-solid fa-arrows-up-down text-emerald-400"></i>
+                                <span>Y-Axis (Metric / Calculation)</span>
+                            </label>
+                            <span class="text-[10px] text-slate-500">Type or select</span>
+                        </div>
+                        <input type="text" id="viz-y-input" list="y-axis-suggestions" value="Total Bug Count" placeholder="e.g. Bug Count, Resolution Hours, Breaches..."
+                               class="w-full bg-white text-slate-900 text-xs rounded-lg px-3 py-2.5 border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 font-bold focus:outline-none shadow-2xs"
+                               onchange="applyCustomAxis('viz')"
+                               onkeydown="if(event.key === 'Enter') applyCustomAxis('viz')">
+                        <!-- Quick Chips for Y-Axis -->
+                        <div class="flex flex-wrap gap-1 pt-1">
+                            <button type="button" onclick="setAxis('y', 'Total Bug Count')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Bug Count</button>
+                            <button type="button" onclick="setAxis('y', 'Avg Resolution Hours')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Resolution Hours</button>
+                            <button type="button" onclick="setAxis('y', 'SLA Breaches Count')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">SLA Breaches</button>
+                            <button type="button" onclick="setAxis('y', 'Open / Active Bugs')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Open Bugs</button>
+                            <button type="button" onclick="setAxis('y', 'Resolved / Closed Bugs')" class="px-2.5 py-0.5 text-[10px] bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 rounded border border-slate-300 font-bold shadow-2xs transition">Resolved</button>
+                        </div>
+                    </div>
+
+                    <!-- Chart Type (2 cols) -->
+                    <div class="md:col-span-2 space-y-1.5">
+                        <label for="viz-chart-type" class="text-xs font-bold text-amber-500 uppercase tracking-wider flex items-center space-x-1.5">
+                            <i class="fa-solid fa-chart-pie text-amber-500"></i>
+                            <span>Chart Type</span>
+                        </label>
+                        <select id="viz-chart-type" class="w-full bg-white text-slate-900 text-xs rounded-lg px-2.5 py-2.5 border border-slate-300 font-bold focus:border-amber-600 focus:outline-none cursor-pointer shadow-2xs" onchange="applyCustomAxis('viz'); onVizChartTypeChange();">
+                            <option value="bar">Bar Chart</option>
+                            <option value="horizontalBar">Horizontal Bar</option>
+                            <option value="line">Line Chart</option>
+                            <option value="doughnut">Doughnut Chart</option>
+                            <option value="polarArea">Polar Area</option>
+                            <option value="pie">Pie Chart</option>
+                        </select>
+                        <div class="pt-1 text-[10px] text-slate-500">Pick format</div>
+                    </div>
+                </div>
+
+                <!-- Custom Visual Live Canvas Container -->
+                <div class="bg-[#f8fafc]/90 p-5 rounded-xl border border-slate-200 shadow-inner">
+                    <div class="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-slate-200 gap-2">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                                <span id="viz-title-text">Product / Service vs Total Bug Count</span>
+                            </h4>
+                            <p id="viz-title-sub" class="text-xs text-slate-500 mt-0.5">X-Axis: Product / Service &bull; Y-Axis: Total Bug Count</p>
+                        </div>
+                        <!-- Quick Summary Badges & Single Download Button -->
+                        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-900 font-medium shadow-2xs">
+                                Categories: <strong id="viz-stat-categories" class="text-teal-700 font-bold">--</strong>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium shadow-2xs">
+                                Highest: <strong id="viz-stat-highest" class="text-[#00e59b] font-bold">--</strong>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-medium shadow-2xs">
+                                Aggregated Total: <strong id="viz-stat-total" class="text-[#1e3a5f] font-bold">--</strong>
+                            </span>
+                            <button type="button" id="btn-download-viz-chart" onclick="downloadSelectedVizChart()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shadow ml-1 cursor-pointer" title="Download the selected chart type">
+                                <i class="fa-solid fa-download text-xs"></i>
+                                <span id="btn-download-viz-chart-text">Download Bar Chart</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="h-64 relative flex items-center justify-center">
+                        <canvas id="chart-custom-viz"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW: EXCEL DATA SHEET -->
+        <!-- ========================================== -->
+        <section id="view-excel" class="tab-view hidden space-y-4">
+            <!-- Header Bar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Excel Data Sheet View</h1>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200" id="excel-records-badge">50 Records Ingested</span>
+                        </div>
+                        <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle">Spreadsheet view of the active dataset records with live search, column filtering, and export options.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <a href="/api/export/excel" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shadow-xs">
+                        <i class="fa-solid fa-file-excel text-xs"></i>
+                        <span>Download .xlsx</span>
+                    </a>
+                    <a href="/api/export/csv" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold border border-slate-700 transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-file-csv text-emerald-400 text-xs"></i>
+                        <span>Download .csv</span>
+                    </a>
+                    <a href="/upload" class="px-3 py-1.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border border-blue-500/30 rounded-lg text-xs font-bold transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-xs"></i>
+                        <span>Upload New File</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search Bar for Excel View -->
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div class="relative w-full max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-500"></i>
+                    <input type="text" id="excel-search-input" oninput="filterExcelTable()" placeholder="Search spreadsheet (ID, product, assignee, subject, priority...)" class="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 font-semibold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                </div>
+                <div class="text-xs text-slate-500 font-mono" id="excel-showing-count">Showing 50 rows</div>
+            </div>
+
+            <!-- Spreadsheet Grid Container -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto max-h-[650px] overflow-y-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-slate-100 text-slate-800 font-extrabold uppercase text-[11px] tracking-wider sticky top-0 z-10 border-b border-slate-300">
+                            <tr>
+                                <th class="py-3 px-3 w-12 text-center border-r border-slate-200">#</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Ticket Number</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Type</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Priority</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Status</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Product / Service</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Module</th>
+                                <th class="py-3 px-4 border-r border-slate-200 min-w-[220px]">Subject</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Assignee</th>
+                                <th class="py-3 px-3 border-r border-slate-200">Created Date</th>
+                                <th class="py-3 px-3">SLA Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="excel-table-body" class="divide-y divide-slate-800 text-[11px] text-slate-300">
+                            <!-- Populated dynamically via loadExcelTable() -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            Bug Tracker System &bull; Technology Roadmap Internship Project &bull; Powered by Python, Flask, Pandas, SQLite & Chart.js
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL: LOG NEW BUG / TICKET -->
+    <!-- ========================================== -->
+    <div id="modal-new-bug" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-bug"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Log New Defect / Ticket</h2>
+                        <p class="text-sm font-normal text-slate-500 mt-1 app-info-subtitle">Capture bug details following roadmap schema</p>
+                    </div>
+                </div>
+                <button onclick="closeNewBugModal()" class="text-slate-500 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="form-new-bug" onsubmit="handleCreateBug(event)" class="mt-4 space-y-4 text-xs">
+                <div>
+                    <label class="block text-slate-800 font-bold mb-1 text-xs">Subject / Bug Title *</label>
+                    <input type="text" id="bug-subject" required placeholder="e.g. Context window exceeded on pgvector queries" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Product or Service *</label>
+                        <select id="bug-product" required class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Affected Module *</label>
+                        <input type="text" id="bug-module" required placeholder="e.g. Vector Indexer, Auth Service" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Priority *</label>
+                        <select id="bug-priority" required class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                            <option value="urgent">Urgent (4h SLA)</option>
+                            <option value="high">High (8h SLA)</option>
+                            <option value="medium" selected>Medium (24h SLA)</option>
+                            <option value="low">Low (48h SLA)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Category</label>
+                        <select id="bug-category" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Assigned Squad</label>
+                        <select id="bug-team" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Assign Developer / Agent</label>
+                        <select id="bug-assignee" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                            <option value="">Leave Unassigned</option>
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-800 font-bold mb-1 text-xs">Impact Severity</label>
+                        <select id="bug-impact" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs">
+                            <option value="Customer-facing outage">Customer-facing outage</option>
+                            <option value="Compliance deadline at risk">Compliance deadline at risk</option>
+                            <option value="Production pipeline delayed" selected>Production pipeline delayed</option>
+                            <option value="Team productivity reduced">Team productivity reduced</option>
+                            <option value="Minor inconvenience">Minor inconvenience</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-800 font-bold mb-1 text-xs">Bug Description & Reproduction Steps *</label>
+                    <textarea id="bug-description" rows="3" required placeholder="Describe what occurred, steps to reproduce, error codes, and symptoms..." class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 shadow-2xs"></textarea>
+                </div>
+
+                <div class="p-3 bg-[#f8fafc] rounded-lg border border-slate-700/60 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-robot text-teal-400"></i>
+                        <span class="text-slate-300">AI Assisted Classification:</span>
+                        <span class="px-2 py-0.5 rounded bg-teal-500/10 text-teal-300 text-[11px] font-mono" id="ai-suggestion-badge">Auto-Categorized</span>
+                    </div>
+                    <span class="text-[11px] text-slate-500">Confidence: 91%</span>
+                </div>
+
+                <div class="flex items-center justify-end space-x-3 pt-3 border-t border-slate-700">
+                    <button type="button" onclick="closeNewBugModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition font-bold border border-slate-300">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition font-semibold shadow-md flex items-center space-x-1.5">
+                        <i class="fa-solid fa-check text-xs"></i>
+                        <span>Save & Log Ticket</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- DRAWER / MODAL: BUG DETAILS & ACTIVITY -->
+    <!-- ========================================== -->
+    <div id="modal-bug-detail" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-700 rounded-2xl max-w-4xl w-full p-6 shadow-2xl overflow-y-auto max-h-[92vh]">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                <div class="flex items-center space-x-3">
+                    <span id="detail-ticket-number" class="text-sm font-mono font-bold px-2.5 py-1 rounded bg-blue-50 text-[#0174E7] border border-blue-200 shadow-2xs">AIS-2026-00001</span>
+                    <span id="detail-priority-badge" class="text-xs px-2.5 py-0.5 rounded font-semibold uppercase">High</span>
+                    <span id="detail-status-badge" class="text-xs px-2.5 py-0.5 rounded font-semibold uppercase">Open</span>
+                    <span id="detail-sla-badge" class="text-xs px-2 py-0.5 rounded font-medium"></span>
+                </div>
+                <button onclick="closeBugDetailModal()" class="text-slate-500 hover:text-slate-800 p-1.5 rounded-lg hover:bg-slate-100 transition text-lg leading-none" title="Close Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+                <!-- Left 2 Cols: Details, Messages, History -->
+                <div class="lg:col-span-2 space-y-4 text-xs">
+                    <div>
+                        <h2 id="detail-subject" class="text-2xl font-bold text-slate-900 tracking-tight app-main-heading">Ticket Title</h2>
+                        <p id="detail-description" class="text-slate-700 font-normal mt-2 bg-[#f8fafc] p-3.5 rounded-xl border border-slate-200 leading-relaxed whitespace-pre-wrap shadow-2xs"></p>
+                    </div>
+
+                    <!-- AI Suggested Meta -->
+                    <div class="bg-[#f8fafc] p-3 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-brain text-teal-600"></i>
+                            <span class="text-slate-600 font-medium">AI Suggested Category:</span>
+                            <span id="detail-ai-category" class="font-bold text-teal-700"></span>
+                        </div>
+                        <div class="text-[11px] text-slate-600 font-medium">
+                            Confidence: <span id="detail-ai-confidence" class="font-mono text-emerald-700 font-bold"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tabs: Discussion Messages vs Audit History -->
+                    <div>
+                        <div class="flex items-center space-x-3 border-b border-slate-200 pb-2">
+                            <button onclick="setDetailSubTab('messages')" id="subtab-messages" class="font-semibold text-emerald-600 flex items-center space-x-1.5">
+                                <i class="fa-regular fa-comments"></i>
+                                <span>Activity Messages (<span id="detail-msg-count">0</span>)</span>
+                            </button>
+                            <button onclick="setDetailSubTab('history')" id="subtab-history" class="font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-timeline"></i>
+                                <span>Audit History (<span id="detail-history-count">0</span>)</span>
+                            </button>
+                            <button onclick="setDetailSubTab('attachments')" id="subtab-attachments" class="font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-paperclip"></i>
+                                <span>Attachments (<span id="detail-attach-count">0</span>)</span>
+                            </button>
+                        </div>
+
+                        <!-- Messages Pane -->
+                        <div id="pane-detail-messages" class="mt-3 space-y-3">
+                            <div id="detail-messages-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                                <!-- Messages items -->
+                            </div>
+                            <!-- Add message form -->
+                            <form onsubmit="handleAddMessage(event)" class="pt-2">
+                                <div class="flex items-center justify-between mb-1 text-[11px]">
+                                    <span class="text-slate-600 font-medium">Reply to conversation:</span>
+                                    <label class="flex items-center space-x-1 cursor-pointer text-slate-600 hover:text-slate-800">
+                                        <input type="checkbox" id="reply-is-internal" class="rounded bg-white border-slate-300 text-emerald-600">
+                                        <span>Internal Note (staff only)</span>
+                                    </label>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <input type="text" id="reply-message" required placeholder="Type reply message or internal note..." class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-medium focus:outline-none focus:border-emerald-500 text-xs shadow-2xs">
+                                    <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg transition shadow-2xs">Send</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Audit History Pane -->
+                        <div id="pane-detail-history" class="hidden mt-3 max-h-72 overflow-y-auto pr-1 space-y-2">
+                            <div id="detail-history-list" class="space-y-2">
+                                <!-- History timeline items -->
+                            </div>
+                        </div>
+
+                        <!-- Attachments Pane -->
+                        <div id="pane-detail-attachments" class="hidden mt-3 max-h-60 overflow-y-auto pr-1 space-y-2">
+                            <div id="detail-attachments-list" class="space-y-2">
+                                <!-- Attachments -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Col: Attributes & Controls (High-Visibility Confluence Theme) -->
+                <div class="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 space-y-4 text-xs h-fit shadow-2xs">
+                    <div>
+                        <span class="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block mb-1.5">Update Status</span>
+                        <select id="detail-update-status" onchange="handleUpdateStatus(this.value)" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs cursor-pointer">
+                            <option value="open" class="bg-white text-slate-900">Open</option>
+                            <option value="in_progress" class="bg-white text-slate-900">In Progress</option>
+                            <option value="waiting_for_user" class="bg-white text-slate-900">Waiting for User</option>
+                            <option value="escalated" class="bg-white text-slate-900">Escalated</option>
+                            <option value="resolved" class="bg-white text-slate-900">Resolved</option>
+                            <option value="closed" class="bg-white text-slate-900">Closed</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <span class="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block mb-1.5">Reassign Developer</span>
+                        <select id="detail-update-assignee" onchange="handleReassign(this.value)" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-900 font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs cursor-pointer">
+                            <!-- Populated dynamically with <option class="bg-white text-slate-900"> -->
+                        </select>
+                    </div>
+
+                    <!-- Delete Bug Option -->
+                    <div class="pt-3 border-t border-slate-200">
+                        <span class="text-[11px] font-semibold text-rose-600 uppercase tracking-wider block mb-1.5">Danger Zone</span>
+                        <button type="button" onclick="handleDeleteCurrentTicket()" class="w-full py-2.5 px-3 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-300 hover:border-rose-600 rounded-lg font-bold text-xs transition flex items-center justify-center space-x-2 shadow-2xs cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                            <span>Delete This Bug</span>
+                        </button>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-3 space-y-2 text-[11px]">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Product:</span>
+                            <span id="detail-product" class="text-slate-900 font-semibold"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Module:</span>
+                            <span id="detail-module" class="text-slate-900 font-semibold"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Category:</span>
+                            <span id="detail-category" class="text-slate-900 font-semibold"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Team:</span>
+                            <span id="detail-team" class="text-slate-900 font-semibold"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Impact:</span>
+                            <span id="detail-impact" class="text-slate-900 font-semibold"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Created At:</span>
+                            <span id="detail-created-at" class="text-slate-700 font-mono font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Resolved At:</span>
+                            <span id="detail-resolved-at" class="text-slate-700 font-mono font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Resolution Due:</span>
+                            <span id="detail-due-at" class="text-slate-700 font-mono font-medium"></span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Feedback if present -->
+                    <div id="detail-feedback-box" class="hidden border-t border-slate-200 pt-3 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] font-semibold text-amber-700">Customer CSAT</span>
+                            <span id="detail-feedback-rating" class="text-amber-500"></span>
+                        </div>
+                        <p id="detail-feedback-comment" class="text-slate-700 text-[11px] italic"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+    <script src="/static/js/app.js?v=20261112_delete_option"></script>
+
+</body>
+</html>
+</html>

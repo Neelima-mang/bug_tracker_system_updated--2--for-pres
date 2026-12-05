@@ -1,0 +1,121 @@
+id,ticket_id,sender_id,message,is_internal_note,created_at,updated_at
+1,1,1594,"Hello Support, We are interested in becoming a reseller for AI Samrat in Pune.",False,2026-08-19 19:33:02,2026-08-19 19:33:02
+2,1,18,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-08-19 20:57:04,2026-08-19 20:57:04
+3,2,595,"Hi, We would like to move from the current plan to Enterprise and need a quote and contract terms for 1000 seats.",False,2026-08-20 12:46:09,2026-08-20 12:46:09
+4,2,19,"Could you please share the request id, timestamp (UTC) and the exact error payload so we can trace this?",False,2026-08-20 14:21:22,2026-08-20 14:21:22
+5,2,595,"Thank you, that resolved it on our side.",False,2026-08-22 01:01:27,2026-08-22 01:01:27
+6,3,1586,"Dear team, We would like to route traffic to samrat-chat-v2 through the gateway.",False,2026-08-21 14:11:31,2026-08-21 14:11:31
+7,3,18,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-08-21 20:36:25,2026-08-21 20:36:25
+8,3,1586,Thanks for the update. I tried the suggested steps but the issue is still happening.,False,2026-08-22 04:42:19,2026-08-22 04:42:19
+9,4,109,"Hello, I would like to add a dependent to my health insurance plan.",False,2026-08-25 01:00:58,2026-08-25 01:00:58
+10,4,36,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-08-25 02:27:28,2026-08-25 02:27:28
+11,4,36,Resolution: Issued corrected invoice and processed refund. Please let us know if you need anything further.,False,2026-08-25 12:15:16,2026-08-25 12:15:16
+12,5,1220,"Hello Support, Scanned documents produce unreadable text after ingestion.",False,2026-08-26 10:13:57,2026-08-26 10:13:57
+13,5,49,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-08-26 12:07:36,2026-08-26 12:07:36
+14,5,49,[Internal Note]: Root cause is a mis-sized connection pool; patch scheduled for next release.,True,2026-08-26 14:12:37,2026-08-26 14:12:37
+15,6,426,"Hello, Clicking export to DOCX on the Analytics Console freezes and then throws an unhandled exception.",False,2026-08-27 11:57:00,2026-08-27 11:57:00
+16,6,25,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-08-27 13:03:10,2026-08-27 13:03:10
+17,7,1322,"Hello Support, Since this morning the AI Samrat console fails to load about 5% of the time from our Hyderabad network.",False,2026-08-27 12:22:40,2026-08-27 12:22:40
+18,7,45,We have shared the relevant documentation link. Let us know if you need a walkthrough.,False,2026-08-27 13:03:06,2026-08-27 13:03:06
+19,8,109,"Hello, Please update my bank account details for payroll starting next cycle.",False,2026-08-28 10:34:58,2026-08-28 10:34:58
+20,8,42,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-08-28 12:15:40,2026-08-28 12:15:40
+21,9,729,"Hello, Index expects 1536 dimensions but samrat-chat-v2 returns a different size.",False,2026-09-02 09:12:09,2026-09-02 09:12:09
+22,9,44,We reproduced the behaviour in our staging environment and are working on a fix.,False,2026-09-02 10:14:39,2026-09-02 10:14:39
+23,10,1294,"Dear team, Invitees are not receiving workspace invitations for finops-ws.",False,2026-09-02 15:40:04,2026-09-02 15:40:04
+24,10,30,We recommend enabling exponential backoff with jitter and reducing the batch size to 250 records.,False,2026-09-02 17:09:34,2026-09-02 17:09:34
+25,10,1294,"Thank you, that resolved it on our side.",False,2026-09-02 17:14:34,2026-09-02 17:14:34
+26,11,613,"Hi, Clicking export to XLSX on the Analytics Console freezes and then throws an unhandled exception.",False,2026-09-03 10:38:14,2026-09-03 10:38:14
+27,11,19,"Could you please share the request id, timestamp (UTC) and the exact error payload so we can trace this?",False,2026-09-03 11:54:29,2026-09-03 11:54:29
+28,12,583,"Hi team, Ingesting a CSV with 100 rows results in fewer records indexed, with no error message.",False,2026-09-03 15:50:07,2026-09-03 15:50:07
+29,12,39,Thank you for contacting AI Samrat Support. We have received your request and started investigating.,False,2026-09-03 17:24:16,2026-09-03 17:24:16
+30,13,1192,"Hello Support, Long conversations trigger a context length error after roughly 5000 tokens even though the plan should allow more.",False,2026-09-09 16:47:40,2026-09-09 16:47:40
+31,13,26,Thank you for contacting AI Samrat Support. We have received your request and started investigating.,False,2026-09-09 17:51:10,2026-09-09 17:51:10
+32,14,1192,Clicking export to XLSX on the Analytics Console freezes and then throws an unhandled exception.,False,2026-09-10 12:51:28,2026-09-10 12:51:28
+33,14,19,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-09-10 18:02:04,2026-09-10 18:02:04
+34,15,561,"Hi team, The API rejects a request body that matches the published schema.",False,2026-09-10 22:23:13,2026-09-10 22:23:13
+35,15,45,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-09-10 22:59:44,2026-09-10 22:59:44
+36,16,1752,"Hi team, Our agent in finops-ws repeatedly calls the same tool until the 5s timeout.",False,2026-09-16 17:26:07,2026-09-16 17:26:07
+37,16,26,"Could you please share the request id, timestamp (UTC) and the exact error payload so we can trace this?",False,2026-09-16 18:07:37,2026-09-16 18:07:37
+38,16,26,[Internal Note]: Looped in security team to validate certificate rotation.,True,2026-09-16 19:05:37,2026-09-16 19:05:37
+39,17,669,"Hi, During a planned test the failover to the secondary region did not engage.",False,2026-09-18 08:54:23,2026-09-18 08:54:23
+40,17,39,The fix has been deployed. Kindly verify on your side.,False,2026-09-18 10:44:58,2026-09-18 10:44:58
+41,18,1187,"Hello, It would greatly help our team if the platform supported role-based dashboards.",False,2026-09-20 09:36:27,2026-09-20 09:36:27
+42,18,17,"Could you please share the request id, timestamp (UTC) and the exact error payload so we can trace this?",False,2026-09-20 19:54:58,2026-09-20 19:54:58
+43,18,17,[Internal Note]: Customer is on Enterprise tier - prioritise accordingly.,True,2026-09-20 20:05:28,2026-09-20 20:05:28
+44,19,446,"Hello Support, We would like to route traffic to samrat-rerank-v1 through the gateway.",False,2026-09-20 19:15:41,2026-09-20 19:15:41
+45,19,29,We reproduced the behaviour in our staging environment and are working on a fix.,False,2026-09-20 21:07:11,2026-09-20 21:07:11
+46,20,1635,"Hi team, After the latest release the left sidebar overlaps the main panel on laptops with narrow viewports.",False,2026-09-21 00:22:11,2026-09-21 00:22:11
+47,20,12,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-09-21 01:35:41,2026-09-21 01:35:41
+48,20,1635,Thanks for the update. I tried the suggested steps but the issue is still happening.,False,2026-09-21 01:53:18,2026-09-21 01:53:18
+49,21,228,"Hello Support, My WireGuard client certificate for the internal GPU cluster (A100 nodes) expired.",False,2026-09-21 16:08:14,2026-09-21 16:08:14
+50,21,3,We recommend enabling exponential backoff with jitter and reducing the batch size to 250 records.,False,2026-09-21 18:54:00,2026-09-21 18:54:00
+51,22,760,"Hi, Calls that worked before upgrading to SDK 2.0.1 now return HTTP 502.",False,2026-09-22 08:57:37,2026-09-22 08:57:37
+52,22,25,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-09-22 14:26:26,2026-09-22 14:26:26
+53,23,1192,Users authenticating via Azure AD are redirected back to the login page repeatedly.,False,2026-09-22 13:25:31,2026-09-22 13:25:31
+54,23,15,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-09-22 15:24:32,2026-09-22 15:24:32
+55,24,455,"Hi team, Users authenticating via Azure AD are redirected back to the login page repeatedly.",False,2026-09-24 14:52:52,2026-09-24 14:52:52
+56,24,16,The fix has been deployed. Kindly verify on your side.,False,2026-09-24 16:02:22,2026-09-24 16:02:22
+57,25,675,"Dear team, Invoice INV-04770 lists INR 86,400 but our contract states a different tier.",False,2026-09-25 06:51:26,2026-09-25 06:51:26
+58,25,31,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-09-25 07:58:56,2026-09-25 07:58:56
+59,26,1194,P95 latency has degraded to 5 seconds for retrieval queries on prod-rag.,False,2026-09-28 09:25:47,2026-09-28 09:25:47
+60,26,7,We have shared the relevant documentation link. Let us know if you need a walkthrough.,False,2026-09-28 10:53:17,2026-09-28 10:53:17
+61,26,1194,Any ETA on a fix? This is blocking our team.,False,2026-09-29 09:44:06,2026-09-29 09:44:06
+62,27,1192,"Hi, Please allocate more seats for our growing team.",False,2026-09-30 16:53:31,2026-09-30 16:53:31
+63,27,21,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-09-30 18:19:07,2026-09-30 18:19:07
+64,28,1192,About 25% of requests to samrat-rerank-v1 time out after 30s with HTTP 502.,False,2026-09-30 18:54:43,2026-09-30 18:54:43
+65,28,40,We reproduced the behaviour in our staging environment and are working on a fix.,False,2026-09-30 19:56:13,2026-09-30 19:56:13
+66,28,40,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-09-30 20:03:13,2026-09-30 20:03:13
+67,29,667,"Hello Support, Long conversations trigger a context length error after roughly 500 tokens even though the plan should allow more.",False,2026-10-04 10:32:45,2026-10-04 10:32:45
+68,29,26,Thank you for contacting AI Samrat Support. We have received your request and started investigating.,False,2026-10-04 12:49:51,2026-10-04 12:49:51
+69,29,667,"Thank you, that resolved it on our side.",False,2026-10-04 13:07:23,2026-10-04 13:07:23
+70,29,26,[Internal Note]: Waiting on SRE to confirm node health before replying.,True,2026-10-04 13:10:51,2026-10-04 13:10:51
+71,30,1132,"Hi team, Average response time for workspace finops-ws has risen to 8s from under 2s.",False,2026-10-05 15:01:03,2026-10-05 15:01:03
+72,30,15,We recommend enabling exponential backoff with jitter and reducing the batch size to 250 records.,False,2026-10-05 17:27:59,2026-10-05 17:27:59
+73,31,711,"Hi, Webhook signature validation fails for roughly 40% of events.",False,2026-10-09 19:01:29,2026-10-09 19:01:29
+74,31,12,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-10-09 20:33:59,2026-10-09 20:33:59
+75,31,711,Attached the screenshot and request id you asked for.,False,2026-10-09 20:38:59,2026-10-09 20:38:59
+76,32,347,"Dear team, Current machine cannot handle local fine-tuning experiments.",False,2026-10-12 12:17:41,2026-10-12 12:17:41
+77,32,47,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-10-12 16:36:18,2026-10-12 16:36:18
+78,33,1396,"Dear team, Calls that worked before upgrading to SDK 2.3.0 now return HTTP 429.",False,2026-10-15 06:47:56,2026-10-15 06:47:56
+79,33,25,We have shared the relevant documentation link. Let us know if you need a walkthrough.,False,2026-10-15 08:51:23,2026-10-15 08:51:23
+80,34,904,"Hi team, Index expects 1536 dimensions but mistral-large returns a different size.",False,2026-10-18 13:35:04,2026-10-18 13:35:04
+81,34,26,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-10-18 14:42:34,2026-10-18 14:42:34
+82,35,544,"Access tokens expire after 12 minutes instead of the documented duration, breaking long-running jobs in analytics-eu.",False,2026-10-19 23:11:38,2026-10-19 23:11:38
+83,35,25,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-10-19 23:44:08,2026-10-19 23:44:08
+84,35,25,[Internal Note]: Root cause is a mis-sized connection pool; patch scheduled for next release.,True,2026-10-19 23:50:08,2026-10-19 23:50:08
+85,36,640,"Hello Support, Long conversations trigger a context length error after roughly 250 tokens even though the plan should allow more.",False,2026-10-26 14:47:38,2026-10-26 14:47:38
+86,36,27,We reproduced the behaviour in our staging environment and are working on a fix.,False,2026-10-26 16:19:08,2026-10-26 16:19:08
+87,37,1278,"Dear team, Average response time for workspace analytics-eu has risen to 8s from under 2s.",False,2026-10-26 22:38:04,2026-10-26 22:38:04
+88,37,49,Thank you for contacting AI Samrat Support. We have received your request and started investigating.,False,2026-10-27 03:50:12,2026-10-27 03:50:12
+89,38,1410,"Hi, Ingesting a CSV with 250 rows results in fewer records indexed, with no error message.",False,2026-10-28 14:44:29,2026-10-28 14:44:29
+90,38,39,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-10-28 16:48:29,2026-10-28 16:48:29
+91,39,971,"Dear team, About 12% of requests to samrat-chat-v2 time out after 30s with HTTP 504.",False,2026-10-28 15:03:32,2026-10-28 15:03:32
+92,39,26,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-10-28 16:30:02,2026-10-28 16:30:02
+93,40,247,"Hello Support, My travel reimbursement of INR 640 submitted weeks ago is still pending.",False,2026-10-29 14:10:59,2026-10-29 14:10:59
+94,40,32,Thank you for contacting AI Samrat Support. We have received your request and started investigating.,False,2026-10-29 19:17:18,2026-10-29 19:17:18
+95,41,250,"Hello Support, My Dell UltraSharp 27 fails to boot after the latest OS patch.",False,2026-10-29 17:01:13,2026-10-29 17:01:13
+96,41,23,The fix has been deployed. Kindly verify on your side.,False,2026-10-29 17:41:07,2026-10-29 17:41:07
+97,41,23,[Internal Note]: Requested approval from manager for temporary quota bump.,True,2026-10-29 17:45:07,2026-10-29 17:45:07
+98,42,1141,"Hi, Batch inference for gpt-gateway-alias crashes with CUDA OOM when batch size exceeds 30.",False,2026-10-30 00:03:41,2026-10-30 00:03:41
+99,42,40,We have shared the relevant documentation link. Let us know if you need a walkthrough.,False,2026-10-30 01:32:11,2026-10-30 01:32:11
+100,42,40,"Could you please share the request id, timestamp (UTC) and the exact error payload so we can trace this?",False,2026-10-31 19:08:29,2026-10-31 19:08:29
+101,43,361,"Hi team, Since this morning the AI Samrat console fails to load about 12% of the time from our Mumbai network.",False,2026-10-30 10:50:52,2026-10-30 10:50:52
+102,43,45,We reproduced the behaviour in our staging environment and are working on a fix.,False,2026-10-30 11:33:22,2026-10-30 11:33:22
+103,44,776,"Hi team, The token usage shown in the console differs by about 18% from the invoice line items.",False,2026-10-30 19:46:10,2026-10-30 19:46:10
+104,44,45,This has been escalated to our engineering team. We will update you within the SLA window.,False,2026-10-30 20:47:27,2026-10-30 20:47:27
+105,44,776,"Thank you, that resolved it on our side.",False,2026-10-31 02:35:01,2026-10-31 02:35:01
+106,44,45,Thank you for contacting AI Samrat Support. We have received your request and started investigating.,False,2026-10-31 04:32:21,2026-10-31 04:32:21
+107,45,1778,"Hello Support, After resetting the password the account remains locked.",False,2026-10-31 11:41:39,2026-10-31 11:41:39
+108,45,15,A temporary quota increase has been applied for the next 48 hours. Please retry and confirm.,False,2026-10-31 12:51:09,2026-10-31 12:51:09
+109,45,1778,Here are the logs you asked for. The error occurs consistently around the same time each day.,False,2026-11-01 23:53:29,2026-11-01 23:53:29
+110,46,1336,"Dear team, Does AI Samrat support hosting data in India-only regions? We need documentation for our compliance team.",False,2026-11-01 11:17:00,2026-11-01 11:17:00
+111,46,31,We reproduced the behaviour in our staging environment and are working on a fix.,False,2026-11-01 12:16:30,2026-11-01 12:16:30
+112,46,1336,"Thank you, that resolved it on our side.",False,2026-11-01 13:33:41,2026-11-01 13:33:41
+113,46,31,Resolution: Issued corrected invoice and processed refund. Please let us know if you need anything further.,False,2026-11-01 14:47:13,2026-11-01 14:47:13
+114,47,184,"Dear team, Requesting a HP EliteBook for a new project.",False,2026-11-02 14:58:43,2026-11-02 14:58:43
+115,47,47,We recommend enabling exponential backoff with jitter and reducing the batch size to 250 records.,False,2026-11-02 17:27:51,2026-11-02 17:27:51
+116,48,1192,"Hello Support, Embedding 250 records now takes hours.",False,2026-11-02 16:19:09,2026-11-02 16:19:09
+117,49,1192,"Hi team, Enabling guardrails reduced throughput by 12%.",False,2026-11-02 17:30:19,2026-11-02 17:30:19
+118,50,855,"Hi, Fine-tuning job has been stuck for hours at 25% progress.",False,2026-11-03 10:39:12,2026-11-03 10:39:12
+119,50,12,We have identified the cause and are applying a configuration change on your tenant now.,False,2026-11-03 11:56:42,2026-11-03 11:56:42
+120,50,12,[Internal Note]: Looks similar to a previously resolved ticket. Reusing the same runbook.,True,2026-11-03 12:04:42,2026-11-03 12:04:42

@@ -1,0 +1,9 @@
+id,name,description,manager_id,is_active,created_at,updated_at
+1,AI Core Infrastructure,"Handles RAG, LLM gateways, and vector embedding services",2,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+2,API & Integrations,"REST/gRPC APIs, SDKs, webhooks and bug triage",8,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+3,Identity & Access,"SSO, MFA, RBAC, workspace seats",9,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+4,Billing & Accounts,"Invoices, subscriptions and general inquiries",10,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+5,Data Platform,"Ingestion pipelines, knowledge base parsing, platform support",11,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+6,Internal IT & SecOps,"Internal access controls, hardware, and network requests",2,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+7,People Ops,"HR, payroll, leave and benefits requests",8,True,2024-01-01 00:00:00,2024-01-01 00:00:00
+8,Product Feedback,Feature requests and roadmap intake,9,True,2024-01-01 00:00:00,2024-01-01 00:00:00

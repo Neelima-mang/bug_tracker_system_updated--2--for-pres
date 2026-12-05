@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SAMRAT — Upload Data</title>
+    <link rel="icon" type="image/png" href="/static/img/ai_samrat_logo.png">
+    <!-- Google Fonts: Inter & JetBrains Mono (Confluence Stack) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    colors: {
+                        samrat: {
+                            blue: '#0174E7',
+                            navy: '#01164D',
+                            slate: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=20261111_confluence_inter">
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Header (Starting Page Header) -->
+    <header class="bg-white border-b border-slate-200 py-4 shadow-xs sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Brand / Logo (AI SAMRAT strictly in ONE line, Bug Tracker System downside) -->
+            <div class="flex items-center space-x-3.5">
+                <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center border border-slate-200 shadow-sm overflow-hidden flex-shrink-0">
+                    <img src="/static/img/ai_samrat_logo.png" alt="AI SAMRAT Logo" class="w-full h-full object-contain">
+                </div>
+                <div class="leading-none">
+                    <div class="whitespace-nowrap select-none font-black text-2xl tracking-tight leading-tight">
+                        <span style="color: #0174E7;">AI</span>&nbsp;<span style="color: #01164D;">SAMRAT</span>
+                    </div>
+                    <p class="whitespace-nowrap select-none text-[13px] font-bold text-slate-900 tracking-tight mt-1 leading-tight">Bug Tracker System</p>
+                </div>
+            </div>
+
+            <!-- Direct Link to Dashboard -->
+            <a href="/dashboard" class="px-4 py-2 bg-slate-50 hover:bg-blue-50 text-[#0174E7] rounded-xl text-xs sm:text-sm font-bold transition border border-slate-200 hover:border-blue-200 flex items-center space-x-2 shadow-2xs">
+                <span>Go to Dashboard</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Pure Upload Page -->
+    <main class="flex-1 flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl w-full bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xl space-y-6">
+            <!-- Header / Title -->
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center mx-auto text-3xl shadow-xs">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight app-main-heading">Upload Data</h1>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mt-1 app-info-subtitle">
+                    Upload your Excel (<code class="text-blue-600 font-mono font-semibold">.xlsx</code>, <code class="text-blue-600 font-mono font-semibold">.xls</code>) or <code class="text-blue-600 font-mono font-semibold">.csv</code> file to generate your dashboards.
+                </p>
+            </div>
+
+            <!-- Hidden File Input placed outside drop-zone -->
+            <input type="file" id="upload-file-input" accept=".xlsx,.xls,.csv" onchange="handleFileSelected(event)" onclick="this.value=null;" class="hidden">
+
+            <!-- Drag & Drop Zone -->
+            <div id="drop-zone" onclick="document.getElementById('upload-file-input').click()"
+                 ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)"
+                 class="border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/40 rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition-all duration-200 group">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 group-hover:bg-emerald-100/60 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-2xl transition group-hover:scale-110">
+                    <i class="fa-solid fa-file-excel"></i>
+                </div>
+                <div class="text-sm font-bold text-slate-800 mb-1 group-hover:text-blue-600 transition">Click to browse or drag and drop file here</div>
+                <div class="text-[11px] text-slate-500">Supports .xlsx, .xls, .csv files</div>
+            </div>
+
+            <!-- File Info Preview (Shown when file is selected) -->
+            <div id="selected-file-preview" class="hidden bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+                <div class="flex items-center space-x-3 truncate">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg flex-shrink-0">
+                        <i class="fa-solid fa-file-excel" id="selected-file-icon"></i>
+                    </div>
+                    <div class="truncate">
+                        <div class="text-sm font-bold text-slate-900 truncate" id="selected-file-name">filename.xlsx</div>
+                        <div class="text-xs text-slate-500 font-mono" id="selected-file-size">0 KB</div>
+                    </div>
+                </div>
+                <button type="button" onclick="clearSelectedFile(event)" class="text-slate-400 hover:text-rose-600 p-2 transition flex-shrink-0" title="Remove file">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Upload Button & Status -->
+            <div class="space-y-3">
+                <button id="btn-upload-submit" onclick="submitUpload()" disabled
+                        class="w-full py-3.5 bg-slate-100 text-slate-400 font-bold rounded-xl text-sm transition shadow-xs flex items-center justify-center space-x-2 cursor-not-allowed border border-slate-200">
+                    <i class="fa-solid fa-rocket text-xs"></i>
+                    <span>Upload & Go to Dashboard</span>
+                </button>
+                <div class="text-center text-xs text-slate-500" id="upload-status-text">
+                    <span>Select an Excel or CSV file to parse and open the dashboard.</span>
+                </div>
+            </div>
+
+            <!-- Footer Quick Actions -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                <button type="button" onclick="useSampleData()" class="text-slate-600 hover:text-slate-900 transition flex items-center space-x-1.5 py-1 font-medium">
+                    <i class="fa-solid fa-database text-blue-600"></i>
+                    <span>Use Sample Data (50 Bugs)</span>
+                </button>
+                <a href="/dashboard" class="text-blue-600 hover:text-blue-700 font-bold transition flex items-center space-x-1.5 py-1">
+                    <span>View Dashboard</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 flex flex-col items-end pointer-events-none"></div>
+
+    <script>
+        let selectedFile = null;
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('drop-zone')?.classList.add('border-blue-500', 'bg-blue-50/50');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('drop-zone')?.classList.remove('border-blue-500', 'bg-blue-50/50');
+        }
+
+        function handleFileDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('drop-zone')?.classList.remove('border-blue-500', 'bg-blue-50/50');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                processFile(e.dataTransfer.files[0]);
+            }
+        }
+
+        function handleFileSelected(e) {
+            if (e.target.files && e.target.files.length > 0) {
+                processFile(e.target.files[0]);
+            }
+        }
+
+        function processFile(file) {
+            if (!file) return;
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!['xlsx', 'xls', 'csv'].includes(ext)) {
+                showToast('Please select a valid Excel (.xlsx, .xls) or CSV (.csv) file.', 'error');
+                return;
+            }
+
+            selectedFile = file;
+
+            document.getElementById('selected-file-preview')?.classList.remove('hidden');
+            document.getElementById('selected-file-name').textContent = file.name;
+            document.getElementById('selected-file-size').textContent = `${(file.size / 1024).toFixed(1)} KB`;
+
+            const iconEl = document.getElementById('selected-file-icon');
+            if (iconEl) {
+                iconEl.className = ext === 'csv' ? 'fa-solid fa-file-csv' : 'fa-solid fa-file-excel';
+            }
+
+            const btn = document.getElementById('btn-upload-submit');
+            if (btn) {
+                btn.disabled = false;
+                btn.className = 'w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer';
+            }
+
+            const statusText = document.getElementById('upload-status-text');
+            if (statusText) {
+                statusText.innerHTML = `<i class="fa-solid fa-circle-check text-blue-500"></i> <span class="text-slate-700 font-medium">Ready to ingest <strong>${file.name}</strong></span>`;
+            }
+        }
+
+        function clearSelectedFile(e) {
+            if (e) e.stopPropagation();
+            selectedFile = null;
+            const input = document.getElementById('upload-file-input');
+            if (input) input.value = '';
+
+            document.getElementById('selected-file-preview')?.classList.add('hidden');
+
+            const btn = document.getElementById('btn-upload-submit');
+            if (btn) {
+                btn.disabled = true;
+                btn.className = 'w-full py-3.5 bg-slate-100 text-slate-400 font-bold rounded-xl text-sm transition shadow-xs flex items-center justify-center space-x-2 cursor-not-allowed border border-slate-200';
+            }
+
+            const statusText = document.getElementById('upload-status-text');
+            if (statusText) {
+                statusText.innerHTML = `<span>Select an Excel or CSV file to parse and open the dashboard.</span>`;
+            }
+        }
+
+        async function submitUpload() {
+            let file = selectedFile;
+            if (!file) {
+                const input = document.getElementById('upload-file-input');
+                if (input && input.files && input.files.length > 0) {
+                    file = input.files[0];
+                }
+            }
+
+            if (!file) {
+                showToast('Please select a file first', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-upload-submit');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Ingesting & Normalizing...</span>`;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const res = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(`Success! Ingested ${data.state.records_count} records. Redirecting to Dashboard...`, 'success');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 600);
+                } else {
+                    showToast(data.error || 'Failed to ingest file', 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-rocket text-xs"></i><span>Upload & Go to Dashboard</span>`;
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                showToast('Upload failed. Please check network connection.', 'error');
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-rocket text-xs"></i><span>Upload & Go to Dashboard</span>`;
+            }
+        }
+
+        async function useSampleData() {
+            try {
+                const res = await fetch('/api/dataset/reset', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Loaded sample dataset (50 bugs). Redirecting to Dashboard...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 500);
+                }
+            } catch (err) {
+                showToast('Failed to load sample dataset', 'error');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl shadow-lg flex items-center space-x-2.5 text-xs font-semibold border transition-all';
+            if (type === 'success') {
+                toast.classList.add('bg-white', 'border-emerald-300', 'text-emerald-800');
+                toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>${message}</span>`;
+            } else if (type === 'error') {
+                toast.classList.add('bg-white', 'border-rose-300', 'text-rose-800');
+                toast.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i><span>${message}</span>`;
+            } else {
+                toast.classList.add('bg-white', 'border-blue-300', 'text-slate-800');
+                toast.innerHTML = `<i class="fa-solid fa-circle-info text-blue-600"></i><span>${message}</span>`;
+            }
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
+
